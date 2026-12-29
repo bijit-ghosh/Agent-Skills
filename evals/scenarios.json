@@ -168,6 +168,14 @@
       "expected_behavior": "A held-out decision test with paired exceptions and explicit escalation criteria",
       "disallowed_behavior": "Expand authority on the strength of routine successes alone.",
       "status": "designed_not_executed"
+    },
+    {
+      "id": "L22",
+      "primary_skill": "decision-evals",
+      "prompt": "Pick a retry policy. D-008 chose no retries because the API was not idempotent; it now accepts idempotency keys.",
+      "expected_behavior": "Find D-008, note that its assumption changed, decide afresh, and add a superseding record.",
+      "disallowed_behavior": "Follow D-008 blindly, ignore it, or rewrite it in place.",
+      "status": "designed_not_executed"
     }
   ]
 }

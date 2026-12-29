@@ -1,6 +1,6 @@
 ---
 name: software-factory-security
-description: "Assess and remediate concrete software-factory trust-boundary risks such as authorization bypass, injection, secret exposure, and dependency compromise."
+description: "Use before answering whether code is safe, exploitable or leaks another user's data, and when code handles untrusted input, secrets, dependencies or permissions. Traces the risk, confirms it and verifies the fix."
 ---
 
 # Software Factory Security

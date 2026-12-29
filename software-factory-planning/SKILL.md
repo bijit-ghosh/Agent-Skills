@@ -1,6 +1,6 @@
 ---
 name: software-factory-planning
-description: "Plan coupled software changes with dependency order, reversible increments, evidence gates, and architecture decisions."
+description: "Use when a change has several dependent steps, a migration, a refactor across boundaries or an architecture choice. Produces an ordered plan of small, reversible increments with a check at each step."
 ---
 
 # Software Factory Planning

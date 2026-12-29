@@ -55,7 +55,7 @@ In Codex, the optional built-in installer remains an alternative:
 $skill-installer install https://github.com/bijit-ghosh/Agent-Skills/tree/main/software-factory-routing
 ```
 
-The [marketplace entry](../.agents/plugins/marketplace.json) points to the [software factory plugin](../plugins/software-factory/plugin.json). Its `skills/` directory bundles all 20 folders. Choose either the bundle or individual installs to avoid duplicate discovery. Check which skills your host lists after installation. File checks alone cannot confirm host discovery or slash-command support.
+The [marketplace entry](../.agents/plugins/marketplace.json) points to the [software factory plugin](../plugins/software-factory/plugin.json). Its `skills/` directory bundles all 20 folders. Claude Code reads its own [marketplace file](../.claude-plugin/marketplace.json) and [plugin manifest](../plugins/software-factory/.claude-plugin/plugin.json) for the same bundle; a local install listed all 20 skills. Choose either the bundle or individual installs to avoid duplicate discovery. Check which skills your host lists after installation. File checks alone cannot confirm host discovery or slash-command support.
 
 ## Host and model are separate choices
 

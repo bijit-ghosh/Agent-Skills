@@ -39,8 +39,8 @@ Slash commands depend on the host. Use the folder names below with the [installe
 
 - **20 independently installable skills**, covering the lifecycle from intent to observed outcome.
 - A [machine-readable catalog](catalog.json), an installer that refuses overwrites, and repository validation utilities.
-- A deterministic [development promotion gate](software-factory-improvement/scripts/promotion_gate.py) for screening candidate improvements.
-- A [public smoke benchmark](benchmark/README.md), [21 lifecycle review scenarios](evals/README.md), utility tests, and a Windows/Linux CI workflow.
+- A deterministic [development promotion gate](software-factory-improvement/scripts/promotion_gate.py) for screening candidate improvements, and an [autonomy gate](decision-evals/references/gate-contract.md) for screening which decisions an agent could take over, based on a [decision log](decision-evals/references/decision-log.md) of its choices and your corrections.
+- A [public smoke benchmark](benchmark/README.md), [22 lifecycle review scenarios](evals/README.md), utility tests, and a Windows/Linux CI workflow.
 - A detailed [architecture and assurance guide](docs/ARCHITECTURE.md) covering evidence flow, trust boundaries, recovery, and durable state.
 
 These are portable skill folders for compatible AI coding agents. Use them with Cursor, GitHub Copilot, Gemini CLI, OpenCode, Kiro, Claude Code, Codex, or another host that supports the format. The workflow is independent of the model provider; see [documented integration paths and validation limits](docs/AGENT-INTEGRATION.md). They are not a background service, a production policy engine, or a formal verification tool; the agent uses the adopting project's tools and permissions.
@@ -103,6 +103,14 @@ Change `--dest` for your host:
 | Codex | `~/.agents/skills` |
 
 See the [integration guide](docs/AGENT-INTEGRATION.md) for project paths, official sources, Windows examples, optional Codex skill-installer usage, and manual use in other agents. The paths are documentation-checked; end-to-end testing in every listed host has not been performed. Installation does not grant tool permissions or configure model access.
+
+### Install the plugin in Claude Code
+
+```text
+/plugin install software-factory --marketplace bijit-ghosh/Agent-Skills
+```
+
+This adds all 20 skills with the plugin name in front, such as `/software-factory:design-principles`. Use it or the installer, not both.
 
 ### Install the five project skills
 
@@ -283,13 +291,15 @@ python -m unittest discover -s benchmark -p "test_*.py" -v
 | Evidence | Status |
 |---|---|
 | Catalog, metadata, standalone reference checks | Executed locally |
-| Installer, packaging, and promotion-gate tests | Executed locally; see [validation record](docs/VALIDATION.md) |
+| Installer, packaging, promotion-gate, and autonomy-gate tests | Executed locally; see [validation record](docs/VALIDATION.md) |
 | Existing benchmark harness tests | Executed locally; 9 passed |
 | Cross-platform repository CI | Windows/Linux × Python 3.10/3.12 passed for the 20-skill catalog; [recorded run](https://github.com/bijit-ghosh/Agent-Skills/actions/runs/52517557402). See the badge for current status. |
 | Astra / Opus model benchmark | Historical preflight blocked; 0 inference calls |
+| Five project skills in Claude Code | Four met more criteria than a no-skill baseline; little difference for decision-boundaries. Small self-written test; [results and limits](evals/project-skills/README.md) |
+| All 20 skills in Claude Code | Right skill loaded for 49 of 60 unseen delivery requests, up from 14; delivery answers met 171 of 171 criteria against 149 without skills. Small self-written test; [results and limits](evals/collection/README.md) |
 | Lower token use, production effectiveness, or superiority over another collection | Not established |
 
-The benchmark's `full` condition means the **verification, evals, and outcome-validation subset**; lifecycle coverage is tracked separately in [21 designed scenarios](evals/README.md). Its 10 public synthetic cases are a smoke benchmark, not a protected final set. See [protocol and recorded results](benchmark/README.md).
+The benchmark's `full` condition means the **verification, evals, and outcome-validation subset**; lifecycle coverage is tracked separately in [22 designed scenarios](evals/README.md). Its 10 public synthetic cases are a smoke benchmark, not a protected final set. See [protocol and recorded results](benchmark/README.md).
 
 ## Ownership, reference, and contributions
 

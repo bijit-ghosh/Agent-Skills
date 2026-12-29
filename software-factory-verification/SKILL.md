@@ -1,6 +1,6 @@
 ---
 name: software-factory-verification
-description: Define behavior contracts and verify critical software-factory or agentic workflows against safety, liveness, authorization, and concurrency properties. Use for assurance design, specification-gap analysis, or verification impact analysis; not routine feature implementation.
+description: "Use when a property must always hold, such as no double charge, no overselling or safe concurrent updates. States the invariants, then proves, model-checks or tests them against the code and reports the limits."
 ---
 
 # Software Factory Verification

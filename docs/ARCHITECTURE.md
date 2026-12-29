@@ -124,8 +124,9 @@ The [integration contract](AGENT-INTEGRATION.md#minimal-host-integration-contrac
 | Installation | [install.py](../scripts/install.py), explicit selection, overwrite refusal | Chosen destination and client configuration |
 | Repository quality | [validate.py](../scripts/validate.py), [utility tests](../tests/test_tools.py), [CI](../.github/workflows/validate.yml) | Project-specific source, integration tests, and build tooling |
 | Assurance smoke evaluation | [benchmark runner](../benchmark/run.py), 10 public decision cases | Credentials for the runner's OpenAI/Anthropic adapters and authorized inference budget |
-| Lifecycle behavioral evaluation | [21 public scenarios](../evals/scenarios.json) | Controlled fixture projects, execution, trace grading, final cases |
+| Lifecycle behavioral evaluation | [22 public scenarios](../evals/scenarios.json) | Controlled fixture projects, execution, trace grading, final cases |
 | Candidate screening | [offline promotion gate](../software-factory-improvement/scripts/promotion_gate.py) | Authentic measurements, statistical checks, protected policy and final evaluation |
+| Delegation screening | [offline autonomy gate](../decision-evals/scripts/autonomy_gate.py) | Honest decision log, human review, random audits, permission enforcement |
 | Persistent improvement and operations | Workflow guidance in skills and this guide | Scheduler, durable controller, storage, permissions, telemetry, rollout and recovery |
 
 The benchmark covers the verification/evals/outcome-validation subset. Its `full` condition loads that subset, not the entire catalog. The lifecycle scenarios cover all 20 skills but are designed cases, not completed model trials.

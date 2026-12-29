@@ -1,0 +1,14 @@
+{
+  "name": "bijit-agent-skills",
+  "description": "Project decision and software delivery skills by Bijit Ghosh.",
+  "owner": {
+    "name": "Bijit Ghosh"
+  },
+  "plugins": [
+    {
+      "name": "software-factory",
+      "source": "./plugins/software-factory",
+      "description": "20 reusable project and software delivery skills covering decision-making, specification, implementation, verification, evaluation, security, delivery, operations, and continuous improvement."
+    }
+  ]
+}

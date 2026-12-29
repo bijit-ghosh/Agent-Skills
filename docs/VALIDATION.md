@@ -1,6 +1,6 @@
 # Collection validation
 
-The [20-skill catalog](../catalog.json) passed [four CI jobs at 5da56ad](https://github.com/bijit-ghosh/Agent-Skills/actions/runs/52517557402). The current suite also checks the bundled files against a fresh install and checks that the [21 review scenarios](../evals/README.md) cover all 20 skills. These scenarios remain unexecuted. See [current CI](https://github.com/bijit-ghosh/Agent-Skills/actions/workflows/validate.yml) for results by commit.
+The [20-skill catalog](../catalog.json) passed [four CI jobs at 5da56ad](https://github.com/bijit-ghosh/Agent-Skills/actions/runs/52517557402). The current suite also checks the bundled files against a fresh install and checks that the [22 review scenarios](../evals/README.md) cover all 20 skills. These scenarios remain unexecuted. See [current CI](https://github.com/bijit-ghosh/Agent-Skills/actions/workflows/validate.yml) for results by commit.
 
 ## Historical validation of the 15 delivery skills
 
@@ -29,3 +29,23 @@ The [CI workflow](../.github/workflows/validate.yml) executed successfully on Wi
 - Live provider API integration or end-to-end compatibility with every agent client. The [integration guide](AGENT-INTEGRATION.md) records documentation-checked discovery paths separately from executed checks.
 
 Existing [provider preflight records](../benchmark/README.md) remain blocked with zero inference calls. A protected final evaluation and an authenticated live model run are separate work.
+
+## Decision log and autonomy gate, 29 December 2026
+
+With the decision log and autonomy gate added to `decision-evals`, these checks ran locally on Linux:
+
+| Check | Observed result |
+|---|---|
+| `python scripts/validate.py` | Passed with 20 catalog entries |
+| `python -m unittest discover -s tests -v` | 31 passed, including 9 autonomy-gate and 3 collection tests |
+| `python -m unittest discover -s benchmark -p "test_*.py" -v` | 9 passed |
+
+The gate tests use synthetic records. No model session has tested the decision log or the gate separately, and scenario L22 is designed but unexecuted. Whether they improve decisions or allow more autonomy is not established.
+
+## Project skills in live model sessions, 29 December 2026
+
+The five project skills ran in Claude Code against a no-skill baseline. All five loaded correctly. Four met more of the declared criteria than the baseline; decision-boundaries showed little difference. This is a small test with cases written alongside the skills, so it does not establish project-level benefit. See the [method, results and limits](../evals/project-skills/README.md). The 15 delivery skills have not been tested this way.
+
+## Whole collection in live model sessions, 29 December 2026
+
+All 20 skills were then tested together in Claude Code. This found and fixed four problems: delivery-skill descriptions that rarely triggered, a gate that accepted a log with only one kind of answer, a missing link between replaced decisions, and a delivery plan that omitted rollback. See the [results and limits](../evals/collection/README.md). This replaces the statements above that the delivery skills and decision log had no live test. Production effectiveness is still not established.

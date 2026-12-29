@@ -18,6 +18,7 @@ def load(name, path):
 installer = load('installer', 'scripts/install.py')
 validator = load('validator', 'scripts/validate.py')
 gate = load('gate', 'software-factory-improvement/scripts/promotion_gate.py')
+autonomy = load('autonomy', 'decision-evals/scripts/autonomy_gate.py')
 
 
 def comparison():
@@ -93,6 +94,88 @@ class PromotionTests(unittest.TestCase):
         record = comparison()
         record['candidate']['run_id'] = record['baseline']['run_id']
         self.assertEqual(gate.decide(record)['decision'], 'insufficient_evidence')
+
+
+class AutonomyTests(unittest.TestCase):
+    policy = {'class': 'patch-update', 'principles_version': '3', 'reversible': True,
+              'min_samples': 10, 'min_contrast': 1, 'min_agreement': 0.9}
+
+    def log(self, count=10, **changes):
+        # Every fifth decision is a case where the human declines.
+        return [dict({'id': f'D-{i}', 'class': 'patch-update', 'principles_version': '3', 'mode': 'shadow',
+                      'agent_choice': 'hold' if i % 5 == 3 else 'merge',
+                      'human_choice': 'hold' if i % 5 == 3 else 'merge', 'critical_error': False}, **changes)
+                for i in range(count)]
+
+    def test_always_giving_the_usual_answer_is_not_enough(self):
+        records = self.log(40, agent_choice='merge', human_choice='merge')
+        self.check(records, 'insufficient_evidence', 'too_few_contrasting_decisions')
+
+    def test_routine_agreement_cannot_hide_missed_exceptions(self):
+        records = self.log(100, agent_choice='merge', human_choice='merge')
+        records[0]['human_choice'] = 'hold'
+        self.check(records, 'keep_human', 'contrast_agreement_below_threshold')
+
+    def check(self, records, decision, reason, **policy):
+        result = autonomy.decide({**self.policy, **policy}, records)
+        self.assertEqual((result['decision'], result['reason']), (decision, reason))
+        return result
+
+    def test_measured_agreement_is_only_eligible(self):
+        self.check(self.log(), 'eligible_for_delegation', 'gates_pass')
+
+    def test_irreversible_class_stays_with_human(self):
+        self.check(self.log(100), 'keep_human', 'irreversible_class', reversible=False)
+
+    def test_one_critical_error_blocks_high_agreement(self):
+        records = self.log(100)
+        records[0]['critical_error'] = True
+        self.check(records, 'keep_human', 'critical_error')
+
+    def test_pending_shadow_decisions_are_not_dropped(self):
+        records = self.log(11)
+        records[4]['human_choice'] = None
+        self.check(records, 'insufficient_evidence', 'unreviewed_shadow_decisions')
+
+    def test_unaudited_delegated_decisions_earn_no_credit(self):
+        records = self.log(10)
+        records[0].update(mode='delegated', human_choice=None)
+        result = self.check(records, 'insufficient_evidence', 'too_few_reviewed')
+        self.assertEqual((result['reviewed'], result['unaudited']), (9, 1))
+
+    def test_old_principles_and_other_classes_do_not_count(self):
+        result = self.check(self.log(principles_version='2'), 'insufficient_evidence', 'too_few_reviewed')
+        self.assertEqual(result['other_version'], 10)
+        self.check(self.log(**{'class': 'schema-change'}), 'insufficient_evidence', 'too_few_reviewed')
+
+    def test_overall_and_recent_agreement_both_required(self):
+        records = self.log(100)
+        for record in (records[-1], records[-3]):
+            record['agent_choice'] = 'hold'
+        self.check(records, 'keep_human', 'recent_agreement_below_threshold')
+        records = self.log(20)
+        for i in (0, 1, 2, 4, 5):
+            records[i]['agent_choice'] = 'hold'
+        self.check(records, 'keep_human', 'agreement_below_threshold')
+
+    def test_malformed_and_duplicate_evidence_fails_closed(self):
+        self.check(self.log() + self.log(1), 'insufficient_evidence', 'duplicate_id')
+        for change in ({'critical_error': 0}, {'mode': 'other'}, {'human_choice': ''}, {'agent_choice': None}):
+            with self.subTest(change=change):
+                self.check(self.log(**change), 'insufficient_evidence', 'invalid_record')
+        self.check([None], 'insufficient_evidence', 'invalid_record')
+        for change in ({'min_samples': 0}, {'min_contrast': 0}, {'min_agreement': float('nan')}, {'reversible': 'yes'}):
+            with self.subTest(change=change):
+                self.check(self.log(), 'insufficient_evidence', 'invalid_policy', **change)
+        self.assertEqual(autonomy.decide(None, [])['reason'], 'invalid_policy')
+
+    def test_documented_record_is_accepted_by_gate(self):
+        documented = (ROOT / 'decision-evals/references/decision-log.md').read_text(encoding='utf-8')
+        record = json.loads(documented.split('```json')[1].split('```')[0])
+        contract = (ROOT / 'decision-evals/references/gate-contract.md').read_text(encoding='utf-8')
+        policy = json.loads(contract.split('```json')[1].split('```')[0])
+        policy['class'] = record['class']
+        self.assertEqual(autonomy.decide(policy, [record])['reason'], 'unreviewed_shadow_decisions')
 
 
 class InstallationTests(unittest.TestCase):

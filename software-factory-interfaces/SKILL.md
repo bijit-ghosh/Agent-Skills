@@ -1,6 +1,6 @@
 ---
 name: software-factory-interfaces
-description: "Design or validate API and user-interface boundaries, including compatibility, accessibility, browser behavior, and failure states."
+description: "Use before changing or renaming anything in an API, response format, form or screen that clients or people depend on, or when asked what such a change would break. Covers compatibility, accessibility, keyboard use and error states."
 ---
 
 # Software Factory Interfaces

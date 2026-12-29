@@ -1,0 +1,6 @@
+--- a/app.py
++++ b/app.py
+@@ -26,3 +26,3 @@
+-    if left > 0:
++    if left >= 0:
+         db.execute('UPDATE events SET left = left - 1 WHERE id=?', (event,))

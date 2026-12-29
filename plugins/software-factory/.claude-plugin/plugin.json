@@ -1,0 +1,10 @@
+{
+  "name": "software-factory",
+  "version": "1.2.0",
+  "description": "20 reusable project and software delivery skills covering decision-making, specification, implementation, verification, evaluation, security, delivery, operations, and continuous improvement.",
+  "author": {
+    "name": "Bijit Ghosh"
+  },
+  "repository": "https://github.com/bijit-ghosh/Agent-Skills",
+  "license": "MIT"
+}
