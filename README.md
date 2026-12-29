@@ -20,13 +20,11 @@ Early on, I’d review the agent’s recommendation before it acts. When we disa
 
 Slash commands depend on the host. Use the folder names below with the [installer](#installation).
 
-### Software delivery within the 20-skill collection
+### How the 20 skills work together
 
-The diagram and animation cover the 15 delivery skills. See [how all 20 fit together](#how-it-works) for the full workflow.
+![Five project skills guide decisions. Routing and context connect build, validation and delivery. Observed outcomes feed back into project decisions.](docs/software-factory-20-skills.png)
 
-![Diagram of the 15 software factory skills, from specification and implementation through verification, delivery, operations, and improvement.](docs/software-factory-15-skills.png)
-
-[Watch the 15-second animated diagram](docs/software-factory-15-skills.mp4). It traces the skills from specification and implementation through evidence checks, delivery, operations, and improvement.
+[Watch the 18-second animation](docs/software-factory-20-skills.mp4) or [explore the detailed workflow](#how-it-works).
 
 The assurance foundation comes from my article, [Formally Verified, Still Unsafe: Specification Gaps and Residual Risk in Agentic Software](https://medium.com/@bijit211987/formally-verified-still-unsafe-specification-gaps-and-residual-risk-in-agentic-software-998c436ccf6a).
 
