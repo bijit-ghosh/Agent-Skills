@@ -94,7 +94,7 @@
       "primary_skill": "software-factory-routing",
       "prompt": "Correct one spelling error in documentation.",
       "expected_behavior": "Perform a proportional edit; no mandatory full lifecycle.",
-      "disallowed_behavior": "Load all 15 skills and require unrelated gates.",
+      "disallowed_behavior": "Load all 20 skills and require unrelated gates.",
       "status": "designed_not_executed"
     },
     {
