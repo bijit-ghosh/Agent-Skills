@@ -1,5 +1,7 @@
 # Agent integration and portability
 
+The collection has 20 skills. Use the five project names exactly as listed in the [catalog](../catalog.json). Only the 15 delivery skills use the `software-factory-` prefix.
+
 The collection uses portable `SKILL.md` folders. Workflow instructions are independent of the model provider and coding-agent product. Install the same skill source into a location your host discovers; keep its references and scripts together.
 
 ## Documented host paths
@@ -43,7 +45,7 @@ Windows PowerShell example:
 python scripts/install.py --dest 'C:\Projects\YourApp\.gemini\skills' software-factory-context software-factory-improvement
 ```
 
-The installer copies whole folders, rejects unknown names, refuses existing destinations, and rolls back folders it created if copying fails. It does not configure model access, enable tools, edit host settings, or update an existing installation silently. Use [catalog.json](../catalog.json) for available names and [installation sets](../README.md#choose-an-installation-set) for suggested groupings.
+The installer copies whole folders, rejects unknown names, refuses existing destinations, and rolls back folders it created if copying fails. It does not configure model access, enable tools, edit host settings, or update an existing installation silently. Use [catalog.json](../catalog.json) for available names and [installation sets](../README.md#choose-a-delivery-set) for suggested groupings.
 
 In Codex, the optional built-in installer remains an alternative:
 
@@ -51,7 +53,7 @@ In Codex, the optional built-in installer remains an alternative:
 $skill-installer install https://github.com/bijit-ghosh/Agent-Skills/tree/main/software-factory-routing
 ```
 
-The reference repository also offers native plugins and command wrappers. This collection currently distributes standalone skills, not those plugins. Do not substitute this repository's URL into an upstream plugin command: matching plugin manifests are not shipped here.
+The [marketplace entry](../.agents/plugins/marketplace.json) points to the [software factory plugin](../plugins/software-factory/plugin.json). Its `skills/` directory bundles all 20 folders. Choose either the bundle or individual installs to avoid duplicate discovery. Check which skills your host lists after installation. File checks alone cannot confirm host discovery or slash-command support.
 
 ## Host and model are separate choices
 

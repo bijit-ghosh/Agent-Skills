@@ -2,7 +2,7 @@
 
 [![Validation](https://github.com/bijit-ghosh/Agent-Skills/actions/workflows/validate.yml/badge.svg)](https://github.com/bijit-ghosh/Agent-Skills/actions/workflows/validate.yml) · [MIT licensed](LICENSE) · **20 focused skills** · **Agent-agnostic workflows**
 
-**Created and maintained by Bijit Ghosh.** Five project skills for deciding what to do, plus 15 software delivery skills for getting it done.
+**Created and maintained by Bijit Ghosh.** The collection contains **20 skills**. Five help agents make project decisions and 15 guide software delivery.
 
 ## The five skills I’d start with in 2027
 
@@ -20,7 +20,9 @@ Early on, I’d review the agent’s recommendation before it acts. When we disa
 
 Slash commands depend on the host. Use the folder names below with the [installer](#installation).
 
-### The 15 delivery skills
+### Software delivery within the 20-skill collection
+
+The diagram and animation cover the 15 delivery skills. See [how all 20 fit together](#how-it-works) for the full workflow.
 
 ![Diagram of the 15 software factory skills, from specification and implementation through verification, delivery, operations, and improvement.](docs/software-factory-15-skills.png)
 
@@ -119,7 +121,7 @@ The delivery sets below use a separate naming convention. Add only the capabilit
 | Release and runtime | delivery, operations |
 | Context and improvement | context, improvement |
 
-All 20 skills are in [catalog.json](catalog.json). Installing a skill makes it available; it does not mean it must be loaded for every task.
+The [software factory plugin](plugins/software-factory/skills) bundles all 20 skills, including their local references and scripts. For individual installs, use the names in [catalog.json](catalog.json). Installing a skill makes it available; it does not mean it must be loaded for every task.
 
 ### Installation behavior
 
@@ -269,7 +271,7 @@ python -m unittest discover -s benchmark -p "test_*.py" -v
 | Catalog, metadata, standalone reference checks | Executed locally |
 | Installer, packaging, and promotion-gate tests | Executed locally; see [validation record](docs/VALIDATION.md) |
 | Existing benchmark harness tests | Executed locally; 9 passed |
-| Cross-platform repository CI | Windows/Linux × Python 3.10/3.12 passed for the lifecycle upgrade; [recorded run](https://github.com/bijit-ghosh/Agent-Skills/actions/runs/42814103410). See the badge for current status. |
+| Cross-platform repository CI | Windows/Linux × Python 3.10/3.12 passed for the 20-skill catalog; [recorded run](https://github.com/bijit-ghosh/Agent-Skills/actions/runs/52517557402). See the badge for current status. |
 | Astra / Opus model benchmark | Historical preflight blocked; 0 inference calls |
 | Lower token use, production effectiveness, or superiority over another collection | Not established |
 

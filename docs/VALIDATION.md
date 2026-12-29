@@ -1,4 +1,8 @@
-# Upgrade validation record
+# Collection validation
+
+The [20-skill catalog](../catalog.json) passed [four CI jobs at 5da56ad](https://github.com/bijit-ghosh/Agent-Skills/actions/runs/52517557402). The current suite also checks the bundled files against a fresh install and checks that the [21 review scenarios](../evals/README.md) cover all 20 skills. These scenarios remain unexecuted. See [current CI](https://github.com/bijit-ghosh/Agent-Skills/actions/workflows/validate.yml) for results by commit.
+
+## Historical validation of the 15 delivery skills
 
 Executed locally on 10 November 2026 in a Windows workspace with the bundled Python runtime. This records utility and packaging checks, not model performance.
 
@@ -17,11 +21,11 @@ The external skill-creator validator is optional and belongs to the local Codex 
 
 The [CI workflow](../.github/workflows/validate.yml) executed successfully on Windows and Linux with Python 3.10 and 3.12 for commit `a976ea0`: [all four jobs passed](https://github.com/bijit-ghosh/Agent-Skills/actions/runs/42814103410). Each job ran the repository validator and both test suites. This evidence covers that revision; consult [current workflow runs](https://github.com/bijit-ghosh/Agent-Skills/actions/workflows/validate.yml) for subsequent changes.
 
-## Not established by these checks
+## Limits of the current evidence
 
-- Behavioral effectiveness of all 15 skills in real coding-agent sessions.
+- Behavioral effectiveness of all 20 skills in real coding-agent sessions.
 - A model comparison against the reference repository.
 - Token savings, production safety, or continuous recursive improvement.
 - Live provider API integration or end-to-end compatibility with every agent client. The [integration guide](AGENT-INTEGRATION.md) records documentation-checked discovery paths separately from executed checks.
 
-The [16 lifecycle scenarios](../evals/README.md) are designed but unexecuted. Existing [provider preflight records](../benchmark/README.md) remain blocked with zero inference calls. A protected final evaluation and an authenticated live model run are separate work.
+Existing [provider preflight records](../benchmark/README.md) remain blocked with zero inference calls. A protected final evaluation and an authenticated live model run are separate work.

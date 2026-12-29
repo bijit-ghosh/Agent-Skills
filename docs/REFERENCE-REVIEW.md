@@ -29,7 +29,9 @@ This project's strength is the distinction between behavioral verification, empi
 
 All names above expand to `software-factory-<name>`. The three original assurance skills remain at their existing paths.
 
-## What is concretely improved here
+## Historical scope of the delivery upgrade
+
+This review covers the original 15 delivery skills. The [current catalog](../catalog.json) adds five project skills for a total of 20.
 
 - 15 focused skill entrypoints instead of 3.
 - Each skill carries its own required references and executable resources.
