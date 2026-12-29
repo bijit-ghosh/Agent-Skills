@@ -1,6 +1,6 @@
 ---
 name: software-factory-improvement
-description: "Run bounded evaluation-driven hill climbing on prompts, skills, retrieval, or workflow configuration while preserving fixed acceptance gates and protected final evaluations."
+description: "Use when iterating on a prompt, skill, retrieval setup or agent workflow over several attempts. Runs bounded experiments against fixed gates and keeps only changes that prove better."
 ---
 
 # Software Factory Improvement

@@ -104,6 +104,14 @@ Change `--dest` for your host:
 
 See the [integration guide](docs/AGENT-INTEGRATION.md) for project paths, official sources, Windows examples, optional Codex skill-installer usage, and manual use in other agents. The paths are documentation-checked; end-to-end testing in every listed host has not been performed. Installation does not grant tool permissions or configure model access.
 
+### Install the plugin in Claude Code
+
+```text
+/plugin install software-factory --marketplace bijit-ghosh/Agent-Skills
+```
+
+This adds all 20 skills with the plugin name in front, such as `/software-factory:design-principles`. Use it or the installer, not both.
+
 ### Install the five project skills
 
 Replace the destination with your host’s skill directory.
@@ -288,6 +296,7 @@ python -m unittest discover -s benchmark -p "test_*.py" -v
 | Cross-platform repository CI | Windows/Linux × Python 3.10/3.12 passed for the 20-skill catalog; [recorded run](https://github.com/bijit-ghosh/Agent-Skills/actions/runs/52517557402). See the badge for current status. |
 | Astra / Opus model benchmark | Historical preflight blocked; 0 inference calls |
 | Five project skills in Claude Code | Four met more criteria than a no-skill baseline; little difference for decision-boundaries. Small self-written test; [results and limits](evals/project-skills/README.md) |
+| All 20 skills in Claude Code | Right skill loaded for 49 of 60 unseen delivery requests, up from 14; delivery answers met 171 of 171 criteria against 149 without skills. Small self-written test; [results and limits](evals/collection/README.md) |
 | Lower token use, production effectiveness, or superiority over another collection | Not established |
 
 The benchmark's `full` condition means the **verification, evals, and outcome-validation subset**; lifecycle coverage is tracked separately in [22 designed scenarios](evals/README.md). Its 10 public synthetic cases are a smoke benchmark, not a protected final set. See [protocol and recorded results](benchmark/README.md).

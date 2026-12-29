@@ -1,6 +1,6 @@
 ---
 name: software-factory-operations
-description: "Investigate runtime incidents and improve observability around software-factory outcomes, retries, reconciliation, and recovery."
+description: "Use when something is wrong in production: errors, an outage, a timed-out job or an action whose effect is unknown. Establishes the actual state before any retry, then recovers and prevents a repeat."
 ---
 
 # Software Factory Operations

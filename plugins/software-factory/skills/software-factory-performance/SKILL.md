@@ -1,6 +1,6 @@
 ---
 name: software-factory-performance
-description: "Diagnose and improve measured latency, throughput, memory, or token efficiency while preserving correctness and workload comparability."
+description: "Use when something is slow, uses too much memory or tokens, or needs higher throughput. Measures first, then compares a bounded optimization on the same workload without changing results."
 ---
 
 # Software Factory Performance

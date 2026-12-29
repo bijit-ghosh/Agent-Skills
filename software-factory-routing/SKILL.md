@@ -1,6 +1,6 @@
 ---
 name: software-factory-routing
-description: "Route a multi-stage software-factory task to the smallest useful set of skills; use when work spans discovery, implementation, assurance, or release."
+description: "Use when work spans several stages, such as requirements, code, checks and release, and the next step is unclear. Picks the smallest useful path and the skill to start with."
 ---
 
 # Software Factory Routing

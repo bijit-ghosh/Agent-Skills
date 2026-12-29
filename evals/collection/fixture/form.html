@@ -1,0 +1,2 @@
+<form id="booking"><input name="seat"><div onclick="save()">Save</div></form>
+<script>function save(){fetch('/api/book',{method:'POST',body:new FormData(booking)}).then(r=>r.json()).then(d=>alert(d.seatsLeft))}</script>

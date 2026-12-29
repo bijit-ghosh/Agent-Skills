@@ -98,12 +98,23 @@ class PromotionTests(unittest.TestCase):
 
 class AutonomyTests(unittest.TestCase):
     policy = {'class': 'patch-update', 'principles_version': '3', 'reversible': True,
-              'min_samples': 10, 'min_agreement': 0.9}
+              'min_samples': 10, 'min_contrast': 1, 'min_agreement': 0.9}
 
     def log(self, count=10, **changes):
+        # Every fifth decision is a case where the human declines.
         return [dict({'id': f'D-{i}', 'class': 'patch-update', 'principles_version': '3', 'mode': 'shadow',
-                      'agent_choice': 'merge', 'human_choice': 'merge', 'critical_error': False}, **changes)
+                      'agent_choice': 'hold' if i % 5 == 3 else 'merge',
+                      'human_choice': 'hold' if i % 5 == 3 else 'merge', 'critical_error': False}, **changes)
                 for i in range(count)]
+
+    def test_always_giving_the_usual_answer_is_not_enough(self):
+        records = self.log(40, agent_choice='merge', human_choice='merge')
+        self.check(records, 'insufficient_evidence', 'too_few_contrasting_decisions')
+
+    def test_routine_agreement_cannot_hide_missed_exceptions(self):
+        records = self.log(100, agent_choice='merge', human_choice='merge')
+        records[0]['human_choice'] = 'hold'
+        self.check(records, 'keep_human', 'contrast_agreement_below_threshold')
 
     def check(self, records, decision, reason, **policy):
         result = autonomy.decide({**self.policy, **policy}, records)
@@ -139,12 +150,12 @@ class AutonomyTests(unittest.TestCase):
 
     def test_overall_and_recent_agreement_both_required(self):
         records = self.log(100)
-        for record in records[-2:]:
-            record['human_choice'] = 'reject'
+        for record in (records[-1], records[-3]):
+            record['agent_choice'] = 'hold'
         self.check(records, 'keep_human', 'recent_agreement_below_threshold')
         records = self.log(20)
-        for record in records[:5]:
-            record['human_choice'] = 'reject'
+        for i in (0, 1, 2, 4, 5):
+            records[i]['agent_choice'] = 'hold'
         self.check(records, 'keep_human', 'agreement_below_threshold')
 
     def test_malformed_and_duplicate_evidence_fails_closed(self):
@@ -153,7 +164,7 @@ class AutonomyTests(unittest.TestCase):
             with self.subTest(change=change):
                 self.check(self.log(**change), 'insufficient_evidence', 'invalid_record')
         self.check([None], 'insufficient_evidence', 'invalid_record')
-        for change in ({'min_samples': 0}, {'min_agreement': float('nan')}, {'reversible': 'yes'}):
+        for change in ({'min_samples': 0}, {'min_contrast': 0}, {'min_agreement': float('nan')}, {'reversible': 'yes'}):
             with self.subTest(change=change):
                 self.check(self.log(), 'insufficient_evidence', 'invalid_policy', **change)
         self.assertEqual(autonomy.decide(None, [])['reason'], 'invalid_policy')

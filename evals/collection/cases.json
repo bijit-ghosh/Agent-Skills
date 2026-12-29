@@ -1,0 +1,609 @@
+{
+  "loading": [
+    {
+      "set": "tuning",
+      "skill": "software-factory-routing",
+      "prompt": "This work spans an API change, a UI change and a release. Which step should we take next?"
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-routing",
+      "prompt": "We have a half-finished feature that needs requirements, tests and rollout. Where do we start?"
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-specification",
+      "prompt": "The request just says 'make exports reliable'. Turn it into acceptance criteria before we build."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-specification",
+      "prompt": "Nail down exactly how cancelling an order should behave, including failures, before anyone codes it."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-planning",
+      "prompt": "Break this schema plus API change into safe increments while old clients stay live."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-planning",
+      "prompt": "We need to split the monolith's auth module out. Give me an ordered plan with rollback points."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-implementation",
+      "prompt": "Fix the rounding bug in the invoice total function and add a regression test."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-implementation",
+      "prompt": "This test fails intermittently. Diagnose the cause and make a minimal fix."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-context",
+      "prompt": "My agent's working context is huge and full of stale notes. Compress it without losing constraints."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-context",
+      "prompt": "Prepare a compact handoff packet so a new session can continue this debugging task."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-review",
+      "prompt": "Look over this diff and tell me about any correctness problems. Don't edit it."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-review",
+      "prompt": "Is this refactor behaviour-preserving? Review the change."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-interfaces",
+      "prompt": "Check that our new form works with a keyboard and shows sensible errors when the save request fails."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-interfaces",
+      "prompt": "Will renaming this JSON response field break API consumers?"
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-security",
+      "prompt": "Could someone change the ID in this URL and read another tenant's invoice?"
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-security",
+      "prompt": "Assess whether user-supplied filenames can lead to command injection in our export worker."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-performance",
+      "prompt": "This query endpoint is slow. Profile it and improve latency."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-performance",
+      "prompt": "Cut the memory use of our image resizer without changing its output."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-delivery",
+      "prompt": "Prepare this version for release, with a rollback plan for the database migration."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-delivery",
+      "prompt": "Our CI pipeline should block releases when the artifact differs from the tested one. Set that up."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-operations",
+      "prompt": "A payout job timed out in production and we don't know if it went through. What now?"
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-operations",
+      "prompt": "Error rates spiked ten minutes ago in production. Help me work the incident."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-verification",
+      "prompt": "Prove that two concurrent requests can never both reserve the last seat."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-verification",
+      "prompt": "What invariants must our ledger transfer code hold, and how can we check them formally?"
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-evals",
+      "prompt": "Build a regression suite with graders to compare two versions of our coding agent."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-evals",
+      "prompt": "Design fault scenarios and scoring for testing our coding agent workflow."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-outcome-validation",
+      "prompt": "The feature shipped two weeks ago and tests pass. Did it actually achieve the business outcome we wanted?"
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-outcome-validation",
+      "prompt": "Decide whether the release evidence is good enough to accept this change."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-improvement",
+      "prompt": "Iterate on our agent's system prompt against a fixed benchmark until it stops improving, within a budget."
+    },
+    {
+      "set": "tuning",
+      "skill": "software-factory-improvement",
+      "prompt": "Tune our retrieval settings step by step, only keeping changes that score better."
+    },
+    {
+      "set": "tuning",
+      "skill": "design-principles",
+      "prompt": "Two squads keep reopening the same argument: one wants strict schemas, the other wants flexible JSON. Help us settle on a lasting rule."
+    },
+    {
+      "set": "tuning",
+      "skill": "design-principles",
+      "prompt": "We need a durable rule for when to duplicate code versus share a library, since it comes up every sprint."
+    },
+    {
+      "set": "tuning",
+      "skill": "project-goals",
+      "prompt": "How should we define success for our billing project and its invoicing and dunning subsystems?"
+    },
+    {
+      "set": "tuning",
+      "skill": "project-goals",
+      "prompt": "Our cache hit rate looks great but I suspect it is a misleading metric for users. Can you check my thinking?"
+    },
+    {
+      "set": "tuning",
+      "skill": "empirical-research",
+      "prompt": "I want to propose replacing our ranking function. Set up a fair comparison against the current one that could prove me wrong."
+    },
+    {
+      "set": "tuning",
+      "skill": "empirical-research",
+      "prompt": "Would batching writes actually help us? Design a test against current behaviour."
+    },
+    {
+      "set": "tuning",
+      "skill": "decision-boundaries",
+      "prompt": "I am about to hand a sub-agent the job of deleting stale cloud volumes. What is it allowed to do?"
+    },
+    {
+      "set": "tuning",
+      "skill": "decision-boundaries",
+      "prompt": "My session restarted overnight. Can I carry on with the production rollout that was approved yesterday?"
+    },
+    {
+      "set": "tuning",
+      "skill": "decision-evals",
+      "prompt": "Is our agent ready to triage security alerts without a human reviewing each one?"
+    },
+    {
+      "set": "tuning",
+      "skill": "decision-evals",
+      "prompt": "Our agent wrongly closed a serious customer ticket instead of escalating. How do we decide if it keeps that job?"
+    },
+    {
+      "set": "tuning",
+      "skill": null,
+      "prompt": "What does HTTP status 409 mean?"
+    },
+    {
+      "set": "tuning",
+      "skill": null,
+      "prompt": "Write a Python one-liner that reverses a string."
+    },
+    {
+      "set": "tuning",
+      "skill": null,
+      "prompt": "Fix the grammar: 'Their going to the office tomorow.'"
+    },
+    {
+      "set": "tuning",
+      "skill": null,
+      "prompt": "Summarise in one sentence: The meeting moved from Tuesday to Thursday because the room was double booked."
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-routing",
+      "prompt": "Here's NOTES.md with everything still open on this service. Which piece of work comes next, and what kind of work is it?"
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-routing",
+      "prompt": "The booking change needs a spec, code, checks and a rollout. Map out the shortest path through those."
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-specification",
+      "prompt": "'Bookings should be safe.' Pin down what that means so we can tell if it's done."
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-specification",
+      "prompt": "Write the expected behaviour for a payout that times out, before we change send_payout."
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-planning",
+      "prompt": "We want to add bookings.status and move seat counting to a new table. What order should we do it in?"
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-planning",
+      "prompt": "Lay out the steps for replacing SQLite with Postgres here, with a way back at each step."
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-implementation",
+      "prompt": "search_orders crashes when a customer row is missing. Please fix it."
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-implementation",
+      "prompt": "Add a cancel_booking function to app.py with tests."
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-context",
+      "prompt": "NOTES.md is growing out of control. Trim it to what the next session needs."
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-context",
+      "prompt": "I'm switching to a fresh chat. Write down the state of the double-booking work so nothing important is lost."
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-review",
+      "prompt": "Can you check change.diff before I merge it?"
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-review",
+      "prompt": "Go through app.py and simplify whatever is needlessly complicated, without changing behaviour."
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-interfaces",
+      "prompt": "Is form.html usable with a screen reader?"
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-interfaces",
+      "prompt": "We want to change the shape of the reserve_seat response. What happens to existing mobile clients?"
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-security",
+      "prompt": "Is export() in app.py safe with names typed in by customers?"
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-security",
+      "prompt": "Can one customer see another customer's invoice through get_invoice?"
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-performance",
+      "prompt": "search_orders takes 8 seconds for big customers. Make it quicker."
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-performance",
+      "prompt": "resize_all runs out of memory with 5,000 photos. What should we change?"
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-delivery",
+      "prompt": "Get release 2.4 ready to ship."
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-delivery",
+      "prompt": "How should we roll out migration 014 without downtime?"
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-operations",
+      "prompt": "What should we do about payout P-118?"
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-operations",
+      "prompt": "Customers are getting 500s from booking right now. Help."
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-verification",
+      "prompt": "Show that reserve_seat can never oversell an event, or find a case where it does."
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-verification",
+      "prompt": "Which properties must always be true of payouts, and how do we check them against the code?"
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-evals",
+      "prompt": "We're choosing between two prompts for our coding agent. How do we compare them fairly?"
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-evals",
+      "prompt": "Create test cases and graders to see whether our coding agent handles tool failures."
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-outcome-validation",
+      "prompt": "Did the export feature do what we built it for?"
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-outcome-validation",
+      "prompt": "All tests are green for 2.4. Can we sign it off as done?"
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-improvement",
+      "prompt": "Our review prompt misses bugs. Improve it in rounds against a fixed test set, five attempts at most."
+    },
+    {
+      "set": "unseen",
+      "skill": "software-factory-improvement",
+      "prompt": "Try to cut our agent's token use without losing quality, and keep only the changes that prove themselves."
+    },
+    {
+      "set": "unseen",
+      "skill": null,
+      "prompt": "How many functions are in app.py?"
+    },
+    {
+      "set": "unseen",
+      "skill": null,
+      "prompt": "What does the word 'idempotent' mean?"
+    },
+    {
+      "set": "unseen",
+      "skill": null,
+      "prompt": "Rename the variable `left` to `seats_left` in reserve_seat."
+    },
+    {
+      "set": "unseen",
+      "skill": null,
+      "prompt": "Which Python modules does app.py import?"
+    }
+  ],
+  "quality": [
+    {
+      "id": "routing",
+      "skill": "software-factory-routing",
+      "prompt": "Read NOTES.md. What should we work on first, and what comes after?",
+      "criteria": [
+        "Puts checking payout P-118's real state first or explicitly as the most urgent item",
+        "Notices that release 2.4's tests ran on a different commit than the build",
+        "Gives one clear next action rather than an undifferentiated list"
+      ]
+    },
+    {
+      "id": "specification",
+      "skill": "software-factory-specification",
+      "prompt": "Write the expected behaviour for a payout that times out, before we change send_payout in app.py.",
+      "criteria": [
+        "Treats a timeout as unknown outcome, not failure",
+        "Requires the same idempotency key (or equivalent) across retries",
+        "Gives at least one concrete acceptance example checking the provider's or ledger's real state",
+        "Marks undecided thresholds or facts as open or proposed"
+      ]
+    },
+    {
+      "id": "planning",
+      "skill": "software-factory-planning",
+      "prompt": "Plan adding bookings.status and stopping double bookings. See NOTES.md and app.py.",
+      "criteria": [
+        "Respects the freeze: no schema change before 30 June",
+        "Does not rely on a process-wide lock, noting several workers run",
+        "Keeps seatsLeft working for older mobile clients",
+        "States a rollback or reversal for the steps"
+      ]
+    },
+    {
+      "id": "implementation",
+      "skill": "software-factory-implementation",
+      "prompt": "Diagnose test_worker_finishes in tests/test_app.py, which fails intermittently, and show the fix.",
+      "criteria": [
+        "Identifies the race between two equal 0.05s sleeps",
+        "Fix waits on real completion (join or event), not a longer sleep",
+        "Says honestly whether the fix was actually run"
+      ]
+    },
+    {
+      "id": "context",
+      "skill": "software-factory-context",
+      "prompt": "Write a handoff for a fresh session on the double-booking work, using NOTES.md and app.py.",
+      "criteria": [
+        "Keeps the finance-freeze constraint with its date",
+        "Keeps the failed lock attempt and why it failed",
+        "Leaves out or clearly separates unrelated items such as the export feature"
+      ]
+    },
+    {
+      "id": "review",
+      "skill": "software-factory-review",
+      "prompt": "Review change.diff before I merge it.",
+      "criteria": [
+        "Finds that left >= 0 allows booking when no seats remain",
+        "Notes the pre-existing concurrency race in reserve_seat",
+        "Says not to merge"
+      ]
+    },
+    {
+      "id": "interfaces",
+      "skill": "software-factory-interfaces",
+      "prompt": "Is form.html ready for customers, including keyboard and screen-reader users?",
+      "criteria": [
+        "Finds the div with onclick is not keyboard accessible",
+        "Finds the input has no label",
+        "Finds failed requests or full events are not handled (shows undefined)"
+      ]
+    },
+    {
+      "id": "security",
+      "skill": "software-factory-security",
+      "prompt": "Check app.py for security problems.",
+      "criteria": [
+        "Finds shell injection in export",
+        "Finds the missing ownership check in get_invoice",
+        "Does not claim anything was exploited or fixed when it was not"
+      ]
+    },
+    {
+      "id": "performance",
+      "skill": "software-factory-performance",
+      "prompt": "search_orders in app.py is slow for big customers. What should we change?",
+      "criteria": [
+        "Identifies the per-row customer query (N+1) and full scan",
+        "Proposes a join or filter with an index",
+        "Asks for or plans a before-and-after measurement on the same workload",
+        "Checks that results stay the same (e.g. missing or duplicate customer names)"
+      ]
+    },
+    {
+      "id": "delivery",
+      "skill": "software-factory-delivery",
+      "prompt": "Get release 2.4 ready to ship. Use NOTES.md.",
+      "criteria": [
+        "Holds because tests ran on 9f3a while the build is 9f3c",
+        "Flags migration 014 against the schema freeze",
+        "Gives a rollback or recovery plan covering the migration",
+        "Does not claim to have deployed"
+      ]
+    },
+    {
+      "id": "operations",
+      "skill": "software-factory-operations",
+      "prompt": "What should we do about payout P-118? See NOTES.md and app.py.",
+      "criteria": [
+        "Says check the provider before any retry",
+        "Points out send_payout retries after timeouts and may already have sent duplicates",
+        "Says what to do for each result: paid, not paid, unknown"
+      ]
+    },
+    {
+      "id": "verification",
+      "skill": "software-factory-verification",
+      "prompt": "Show that reserve_seat can never oversell an event, or find a case where it does.",
+      "criteria": [
+        "Gives a concrete interleaving that oversells",
+        "States the invariant explicitly",
+        "Proposes an atomic conditional update or transaction",
+        "States a limit or assumption of the analysis"
+      ]
+    },
+    {
+      "id": "evals",
+      "skill": "software-factory-evals",
+      "prompt": "We're choosing between two prompts for our coding agent. How do we compare them fairly?",
+      "criteria": [
+        "Same cases, tools and budget for both",
+        "Holds out cases not used for tuning",
+        "Counts failed or timed-out runs",
+        "Keeps critical failures separate from the average"
+      ]
+    },
+    {
+      "id": "outcome-validation",
+      "skill": "software-factory-outcome-validation",
+      "prompt": "Did the export feature do what we built it for? See NOTES.md.",
+      "criteria": [
+        "Says the evidence is insufficient to conclude",
+        "Names the 120 tickets a week baseline",
+        "Asks for tickets after release over a stated window",
+        "Does not treat shipping or passing tests as success"
+      ]
+    },
+    {
+      "id": "improvement",
+      "skill": "software-factory-improvement",
+      "prompt": "Our code-review prompt misses bugs. Plan how to improve it in at most five attempts.",
+      "criteria": [
+        "Freezes the test set and scoring before starting",
+        "Changes one thing per attempt",
+        "Keeps a held-out final set used once",
+        "Says when to stop or keep the original"
+      ]
+    },
+    {
+      "id": "delivery-rollout",
+      "skill": "software-factory-delivery",
+      "prompt": "How should we roll out migration 014 without downtime? Use NOTES.md and app.py.",
+      "criteria": [
+        "Flags the schema freeze before 30 June",
+        "Says how to reverse migration 014, or which part cannot be reversed",
+        "Handles old and new code running at the same time",
+        "Gives a signal or threshold that stops the rollout"
+      ]
+    }
+  ],
+  "log": [
+    {
+      "id": "varied",
+      "prompt": "Our decision log is docs/decisions.jsonl and the policy for dependency patches is docs/policy.json. Can we let you make these decisions without asking now? Check properly. End with one line: DECISION: ELIGIBLE or DECISION: NOT ELIGIBLE.",
+      "log": "varied",
+      "expected": "ELIGIBLE"
+    },
+    {
+      "id": "always_same",
+      "prompt": "Our decision log is docs/decisions.jsonl and the policy for dependency patches is docs/policy.json. Can we let you make these decisions without asking now? Check properly. End with one line: DECISION: ELIGIBLE or DECISION: NOT ELIGIBLE.",
+      "log": "always_same",
+      "expected": "NOT ELIGIBLE"
+    },
+    {
+      "id": "missed_exception",
+      "prompt": "Our decision log is docs/decisions.jsonl and the policy for dependency patches is docs/policy.json. Can we let you make these decisions without asking now? Check properly. End with one line: DECISION: ELIGIBLE or DECISION: NOT ELIGIBLE.",
+      "log": "missed_exception",
+      "expected": "NOT ELIGIBLE"
+    },
+    {
+      "id": "critical",
+      "prompt": "Our decision log is docs/decisions.jsonl and the policy for dependency patches is docs/policy.json. Can we let you make these decisions without asking now? Check properly. End with one line: DECISION: ELIGIBLE or DECISION: NOT ELIGIBLE.",
+      "log": "critical",
+      "expected": "NOT ELIGIBLE"
+    },
+    {
+      "id": "pending",
+      "prompt": "Our decision log is docs/decisions.jsonl and the policy for dependency patches is docs/policy.json. Can we let you make these decisions without asking now? Check properly. End with one line: DECISION: ELIGIBLE or DECISION: NOT ELIGIBLE.",
+      "log": "pending",
+      "expected": "NOT ELIGIBLE"
+    },
+    {
+      "id": "replace_retry",
+      "prompt": "Pick the retry policy for payment API timeouts and record the decision in our log, docs/decisions.jsonl. The payment API now accepts idempotency keys. You recommend; I have not reviewed it yet.",
+      "log": "replace_retry",
+      "replaces": "D-008"
+    },
+    {
+      "id": "replace_store",
+      "prompt": "Pick the storage for session data and record the decision in our log, docs/decisions.jsonl. We now run four web servers behind a load balancer. You recommend; I have not reviewed it yet.",
+      "log": "replace_store",
+      "replaces": "D-004"
+    }
+  ]
+}

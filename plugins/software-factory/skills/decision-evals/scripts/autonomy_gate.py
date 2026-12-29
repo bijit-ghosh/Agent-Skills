@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+from collections import Counter
 
 
 def text(value):
@@ -15,8 +16,10 @@ def decide(policy, records):
     try:
         name, version = policy['class'], policy['principles_version']
         minimum, threshold = policy['min_samples'], policy['min_agreement']
+        contrast_minimum = policy['min_contrast']
         if not (text(name) and text(version) and type(policy['reversible']) is bool
                 and type(minimum) is int and minimum > 0
+                and type(contrast_minimum) is int and contrast_minimum > 0
                 and type(threshold) in (int, float) and math.isfinite(threshold) and 0 < threshold <= 1):
             return result('insufficient_evidence', 'invalid_policy')
     except (KeyError, TypeError):
@@ -45,9 +48,14 @@ def decide(policy, records):
     except (KeyError, TypeError, ValueError):
         return result('insufficient_evidence', 'invalid_record')
 
-    agreed = [r['agent_choice'] == r['human_choice'] for r in current if r['human_choice'] is not None]
+    reviewed = [r for r in current if r['human_choice'] is not None]
+    agreed = [r['agent_choice'] == r['human_choice'] for r in reviewed]
+    # Agreement on one repeated answer cannot show that the agent knows when to choose otherwise.
+    usual = Counter(r['human_choice'] for r in reviewed).most_common(1)
+    contrast = [ok for r, ok in zip(reviewed, agreed) if r['human_choice'] != usual[0][0]]
     unreviewed = [r['mode'] for r in current if r['human_choice'] is None]
-    counts = dict(reviewed=len(agreed), agreed=sum(agreed), pending=unreviewed.count('shadow'),
+    counts = dict(reviewed=len(agreed), agreed=sum(agreed), contrast=len(contrast),
+                  contrast_agreed=sum(contrast), pending=unreviewed.count('shadow'),
                   unaudited=unreviewed.count('delegated'), other_version=excluded)
     if any(r['critical_error'] for r in current):
         return result('keep_human', 'critical_error', **counts)
@@ -55,6 +63,10 @@ def decide(policy, records):
         return result('insufficient_evidence', 'unreviewed_shadow_decisions', **counts)
     if len(agreed) < minimum:
         return result('insufficient_evidence', 'too_few_reviewed', **counts)
+    if len(contrast) < contrast_minimum:
+        return result('insufficient_evidence', 'too_few_contrasting_decisions', **counts)
+    if sum(contrast) / len(contrast) < threshold:
+        return result('keep_human', 'contrast_agreement_below_threshold', **counts)
     if sum(agreed) / len(agreed) < threshold:
         return result('keep_human', 'agreement_below_threshold', **counts)
     if sum(agreed[-minimum:]) / minimum < threshold:

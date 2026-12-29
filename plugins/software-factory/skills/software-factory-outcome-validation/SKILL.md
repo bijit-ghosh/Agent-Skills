@@ -1,6 +1,6 @@
 ---
 name: software-factory-outcome-validation
-description: Validate whether a software-factory change achieved the intended business outcome and whether release or production evidence supports acceptance. Use for acceptance reviews, residual-risk decisions, runtime-control validation, and post-release outcome checks; not merely checking that tests passed.
+description: "Use when deciding whether finished or released work achieved its intended result and can be accepted or signed off. Checks business outcomes and evidence for the exact version, not just passing tests."
 ---
 
 # Software Factory Outcome Validation

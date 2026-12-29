@@ -1,6 +1,6 @@
 ---
 name: software-factory-context
-description: "Reduce stale or excessive agent context while preserving the behavior contract, evidence identity, unresolved risks, and authorized scope."
+description: "Use before writing a handoff for a new session or agent, trimming notes, or when working context is large, stale or costly. Keeps constraints, evidence and open questions while cutting the rest."
 ---
 
 # Software Factory Context

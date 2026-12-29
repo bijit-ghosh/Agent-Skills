@@ -13,10 +13,12 @@ The gate checks one decision class. It returns `eligible_for_delegation` (exit 0
 Set this before looking at the results.
 
 ```json
-{"class": "patch-dependency-update", "principles_version": "3", "reversible": true, "min_samples": 20, "min_agreement": 0.95}
+{"class": "patch-dependency-update", "principles_version": "3", "reversible": true, "min_samples": 20, "min_contrast": 5, "min_agreement": 0.95}
 ```
 
 `reversible` must be true: agreement on ordinary cases says little about a rare irreversible mistake. Choose `min_samples` from what an error costs. Even 20 agreements out of 20 are consistent with a true disagreement rate of about 14% (95% confidence); 60 out of 60 brings that to about 5%.
+
+`min_contrast` is the number of reviewed decisions where the human chose something other than their most common answer. If the human always said "merge", an agent that merges everything scores 100%. Contrasting cases show whether the agent stops when it should.
 
 ## Decision log
 
@@ -40,6 +42,7 @@ Use the same option identifiers in both choice fields, because the gate compares
 - Any critical error in the class under the current principles version keeps the human.
 - Any unreviewed shadow decision makes the evidence insufficient, so difficult cases cannot be left out.
 - Unreviewed delegated decisions are counted as `unaudited` and give no credit.
+- Agreement on contrasting decisions must meet the threshold separately, so routine cases cannot hide missed exceptions.
 - Agreement must meet the threshold over all reviewed records and over the latest `min_samples`, so an old good record cannot hide recent drift and one good streak cannot hide a poor record.
 
 ## What it does not establish

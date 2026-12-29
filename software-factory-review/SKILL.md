@@ -1,6 +1,6 @@
 ---
 name: software-factory-review
-description: "Review a software change for actionable correctness, maintainability, and regression risks; simplify only when behavior preservation is demonstrable."
+description: "Use before reviewing, checking or simplifying any code, diff, pull request or refactor, even a small one. Finds reproducible correctness and regression problems, and simplifies only where behavior is preserved."
 ---
 
 # Software Factory Review

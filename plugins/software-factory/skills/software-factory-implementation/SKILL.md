@@ -1,6 +1,6 @@
 ---
 name: software-factory-implementation
-description: "Implement a bounded software change or diagnose a reproducible failure using focused tests, causal experiments, and small reversible edits."
+description: "Use before writing or changing code to build a feature, fix a bug, or diagnose a crash or a failing or flaky test. Guides a reproduced failure, a focused edit and a regression check. Skip for trivial renames or typo fixes."
 ---
 
 # Software Factory Implementation

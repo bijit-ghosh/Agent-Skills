@@ -34,7 +34,7 @@ The harder set was added after the first set showed no difference. Haiku's `h_va
 - The grader was not calibrated against human labels.
 - Only Claude Code was tested. Only decision-boundaries was tried on a second model. Models are recorded by alias, which can later point to a different version.
 - Answers from the four rubric-graded skills used 15% to 77% more output tokens than the baseline, depending on the case.
-- The bundled decision log and autonomy gate were available to decision-evals but were not tested separately with a model.
+- These runs used an earlier revision of decision-evals. Its decision log and gate, and a corrected version of `h_valid`, are covered by the [collection tests](../collection/README.md).
 - These cases are public development material, not a protected final set.
 
 ## Reproduce

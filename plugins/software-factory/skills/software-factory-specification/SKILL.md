@@ -1,6 +1,6 @@
 ---
 name: software-factory-specification
-description: "Turn ambiguous software-factory requests into observable behavior contracts and acceptance cases before consequential implementation."
+description: "Use when a request is vague or its expected behavior, failure handling or acceptance criteria need defining before coding. Turns intent into observable requirements and examples."
 ---
 
 # Software Factory Specification

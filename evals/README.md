@@ -10,4 +10,4 @@ For comparisons, use matched baseline and candidate trials with repetitions appr
 
 ## Executed test of the project skills
 
-The scenarios above remain unexecuted as a scored set. A separate set of cases for the five project skills [has been run in Claude Code](project-skills/README.md), with every response saved.
+The scenarios above remain unexecuted as a scored set. A separate set of cases for the five project skills [has been run in Claude Code](project-skills/README.md), with every response saved. The [whole collection](collection/README.md) has also been tested for loading, delivery answers and decision-log use.

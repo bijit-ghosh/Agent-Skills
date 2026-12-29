@@ -22,6 +22,8 @@ Keep public smoke cases separate from protected evaluation data. Do not add a li
 
 ## Keep the collection synchronized
 
+Write each skill description as when to use it; agents choose skills from that text alone. Recheck loading with `evals/collection/run.py --tests loading` after changing one, using new prompts for the final check.
+
 Edit the root skill folders. Stage new files, then run `python scripts/sync_plugin.py` to refresh the plugin from tracked files. Review the diff and remove obsolete bundled files explicitly. The tests compare the bundle with a fresh installation of all 20 skills.
 
 When capabilities change, update the catalog, README skill table and lifecycle diagram, architecture responsibilities, task examples, and evaluation coverage together. Keep skill-local references standalone. Update repository About metadata if the public purpose or scope changes.

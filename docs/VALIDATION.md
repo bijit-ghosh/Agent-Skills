@@ -45,3 +45,7 @@ The gate tests use synthetic records. No model session has tested the decision l
 ## Project skills in live model sessions, 29 December 2026
 
 The five project skills ran in Claude Code against a no-skill baseline. All five loaded correctly. Four met more of the declared criteria than the baseline; decision-boundaries showed little difference. This is a small test with cases written alongside the skills, so it does not establish project-level benefit. See the [method, results and limits](../evals/project-skills/README.md). The 15 delivery skills have not been tested this way.
+
+## Whole collection in live model sessions, 29 December 2026
+
+All 20 skills were then tested together in Claude Code. This found and fixed four problems: delivery-skill descriptions that rarely triggered, a gate that accepted a log with only one kind of answer, a missing link between replaced decisions, and a delivery plan that omitted rollback. See the [results and limits](../evals/collection/README.md). This replaces the statements above that the delivery skills and decision log had no live test. Production effectiveness is still not established.

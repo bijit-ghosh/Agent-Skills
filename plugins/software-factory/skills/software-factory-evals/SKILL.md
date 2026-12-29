@@ -1,6 +1,6 @@
 ---
 name: software-factory-evals
-description: Design, execute, and analyze evaluations of coding agents and stateful agent workflows in a software factory. Use for behavioral regression suites, fault scenarios, grader design, and candidate comparisons; not generic unit-test authoring or model-provider selection.
+description: "Use when testing or comparing coding agents, prompts or agent workflows. Designs cases, graders, fault scenarios and fair candidate comparisons. Not for ordinary unit tests or choosing a model provider."
 ---
 
 # Software Factory Evals
