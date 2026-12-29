@@ -4,6 +4,8 @@
 
 The assurance foundation comes from Bijit Ghosh's article, [Formally Verified, Still Unsafe: Specification Gaps and Residual Risk in Agentic Software](https://medium.com/@bijit211987/formally-verified-still-unsafe-specification-gaps-and-residual-risk-in-agentic-software-998c436ccf6a). A proven property does not establish that the specification captures the intended business outcome.
 
+The five project skills extend Bijit’s project workflow with original instructions and illustrative refund decisions. The public scenarios are design examples. They have no model scores.
+
 ## Reference review
 
 [Addy Osmani's agent-skills](https://github.com/addyosmani/agent-skills/tree/301b02b12bff98e4688e6984af6556802322bbde) was reviewed as a reference for lifecycle coverage, discovery, installation, and validation. That repository belongs to its authors and is MIT-licensed, with copyright attributed to Addy Osmani. This project is not an official fork, endorsement, or replacement.

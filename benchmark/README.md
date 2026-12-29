@@ -1,8 +1,8 @@
 # Assurance benchmark: protocol, runner, and execution status
 
-This is a small, public, synthetic **decision-quality smoke benchmark** for the verification, evals, and outcome-validation subset of the 20-skill collection. It measures whether a model selects the expected next action and relevant checks from a supplied catalog. It does not execute payments, modify application code, demonstrate recursive improvement, or establish production safety.
+This is a small, public, synthetic **decision-quality smoke benchmark** for the verification, evals, and outcome-validation subset of the 21-skill collection. It measures whether a model selects the expected next action and relevant checks from a supplied catalog. It does not execute payments, modify application code, demonstrate recursive improvement, or establish production safety.
 
-For the full lifecycle, see the [current architecture](../docs/ARCHITECTURE.md) and [21 public behavioral scenarios](../evals/README.md). The latter are designed but unexecuted; this benchmark does not score the full catalog.
+For the full lifecycle, see the [current architecture](../docs/ARCHITECTURE.md) and [22 public behavioral scenarios](../evals/README.md). The latter are designed but unexecuted; this benchmark does not score the full catalog.
 
 ## Historical execution results — 7 November 2026
 

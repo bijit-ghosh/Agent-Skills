@@ -18,7 +18,7 @@ def load(name, path):
 installer = load('installer', 'scripts/install.py')
 validator = load('validator', 'scripts/validate.py')
 gate = load('gate', 'software-factory-improvement/scripts/promotion_gate.py')
-autonomy = load('autonomy', 'decision-rights/scripts/autonomy_gate.py')
+autonomy = load('autonomy', 'decision-evals/scripts/autonomy_gate.py')
 
 
 def comparison():
@@ -161,7 +161,7 @@ class AutonomyTests(unittest.TestCase):
     def test_documented_record_is_accepted_by_gate(self):
         documented = (ROOT / 'decision-memory/SKILL.md').read_text(encoding='utf-8')
         record = json.loads(documented.split('```json')[1].split('```')[0])
-        contract = (ROOT / 'decision-rights/references/gate-contract.md').read_text(encoding='utf-8')
+        contract = (ROOT / 'decision-evals/references/gate-contract.md').read_text(encoding='utf-8')
         policy = json.loads(contract.split('```json')[1].split('```')[0])
         policy['class'] = record['class']
         self.assertEqual(autonomy.decide(policy, [record])['reason'], 'unreviewed_shadow_decisions')

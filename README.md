@@ -1,10 +1,26 @@
 # Agent Skills for Software Factories
 
-[![Validation](https://github.com/bijit-ghosh/Agent-Skills/actions/workflows/validate.yml/badge.svg)](https://github.com/bijit-ghosh/Agent-Skills/actions/workflows/validate.yml) · [MIT licensed](LICENSE) · **20 focused skills** · **Agent-agnostic workflows**
+[![Validation](https://github.com/bijit-ghosh/Agent-Skills/actions/workflows/validate.yml/badge.svg)](https://github.com/bijit-ghosh/Agent-Skills/actions/workflows/validate.yml) · [MIT licensed](LICENSE) · **21 focused skills** · **Agent-agnostic workflows**
 
-**Created and maintained by Bijit Ghosh.** Build software factories around explicit behavior, traceable evidence, and measurable outcomes. Five elemental skills guide the decisions agents make for you; 15 lifecycle skills connect specification, implementation, review, security, performance, evaluation, delivery, operations, and bounded improvement.
+**Created and maintained by Bijit Ghosh.** Six project skills for deciding what to do, plus 15 software delivery skills for getting it done.
 
-The goal is practical: define the behavior you need, build a bounded change, collect evidence, and accept it only when the result meets the original target. A passing test or a higher evaluation score does not establish that the business outcome is correct.
+## The five skills I’d start with in 2027
+
+I’ve been using three skills on my latest project. They help my agents understand how I make trade-offs, what success looks like and how to test an idea. I’d add two more before I let an agent make decisions on my behalf.
+
+1. [`/design-principles`](design-principles/SKILL.md) — Which rule should hold when two good options conflict?
+2. [`/project-goals`](project-goals/SKILL.md) — If one subsystem gets faster, did the customer actually benefit?
+3. [`/empirical-research`](empirical-research/SKILL.md) — What evidence would change my mind?
+4. [`/decision-boundaries`](decision-boundaries/SKILL.md) — What can the agent do on its own, and when does it need me?
+5. [`/decision-evals`](decision-evals/SKILL.md) — Does it make the right call when one important fact changes?
+
+Take a refund that times out. I want the agent to check whether the money moved. I don’t want it to issue a second refund because the first request came back late.
+
+Early on, I’d review the agent’s recommendation before it acts. When we disagree, I’d capture the reason and test a similar case the agent hasn’t seen. Once it consistently handles both routine cases and exceptions, I’d delegate that specific decision and keep reviewing the edge cases.
+
+Slash commands depend on the host. Use the folder names below with the [installer](#installation).
+
+### The 15 delivery skills
 
 ![Diagram of the 15 software factory skills, from specification and implementation through verification, delivery, operations, and improvement.](docs/software-factory-15-skills.png)
 
@@ -12,59 +28,30 @@ The goal is practical: define the behavior you need, build a bounded change, col
 
 The assurance foundation comes from my article, [Formally Verified, Still Unsafe: Specification Gaps and Residual Risk in Agentic Software](https://medium.com/@bijit211987/formally-verified-still-unsafe-specification-gaps-and-residual-risk-in-agentic-software-998c436ccf6a).
 
-[Elemental skills](#the-five-elemental-skills) · [Lifecycle skills](#choose-a-lifecycle-skill) · [Install](#installation) · [Agent integration](docs/AGENT-INTEGRATION.md) · [Architecture](#how-it-works) · [Improvement loop](#evaluation-driven-improvement) · [Validation](#what-is-tested) · [Ownership](docs/PROVENANCE.md)
+[Skill catalog](#choose-a-skill) · [Install](#installation) · [Agent integration](docs/AGENT-INTEGRATION.md) · [Architecture](#how-it-works) · [Improvement loop](#evaluation-driven-improvement) · [Validation](#what-is-tested) · [Ownership](docs/PROVENANCE.md)
 
 ## What you get
 
-- **20 independently installable skills**: 5 elemental skills for delegated judgment and 15 covering the lifecycle from intent to observed outcome.
+- **21 independently installable skills**, covering the lifecycle from intent to observed outcome.
 - A [machine-readable catalog](catalog.json), an installer that refuses overwrites, and repository validation utilities.
-- A deterministic [development promotion gate](software-factory-improvement/scripts/promotion_gate.py) for screening candidate improvements, and an [autonomy gate](decision-rights/references/gate-contract.md) for screening which decisions an agent may take over.
-- A [public smoke benchmark](benchmark/README.md), [21 review scenarios](evals/README.md), utility tests, and a Windows/Linux CI workflow.
+- A deterministic [development promotion gate](software-factory-improvement/scripts/promotion_gate.py) for screening candidate improvements, and an [autonomy gate](decision-evals/references/gate-contract.md) for screening which decisions an agent could take over.
+- A [public smoke benchmark](benchmark/README.md), [22 lifecycle review scenarios](evals/README.md), utility tests, and a Windows/Linux CI workflow.
 - A detailed [architecture and assurance guide](docs/ARCHITECTURE.md) covering evidence flow, trust boundaries, recovery, and durable state.
 
 These are portable skill folders for compatible AI coding agents. Use them with Cursor, GitHub Copilot, Gemini CLI, OpenCode, Kiro, Claude Code, Codex, or another host that supports the format. The workflow is independent of the model provider; see [documented integration paths and validation limits](docs/AGENT-INTEGRATION.md). They are not a background service, a production policy engine, or a formal verification tool; the agent uses the adopting project's tools and permissions.
 
-## The five elemental skills
-
-Agents can work more autonomously when they know what you value, what success means, how to check a new idea, what they may decide, and what was decided before.
-
-| Skill | Use it when | Expected result |
-|---|---|---|
-| [Design principles](design-principles/SKILL.md) | Judgment calls recur without a rule to settle them | Ranked principles, tested against past decisions |
-| [Project goals](project-goals/SKILL.md) | Success is undefined for the project or a subsystem | Measures with baselines, targets, and guardrails |
-| [Empirical research](empirical-research/SKILL.md) | A new ask or idea needs checking before you commit | Recommendation backed by a small experiment |
-| [Decision rights](decision-rights/SKILL.md) | An agent asks too often, oversteps, or will run unattended | Autonomy level per decision class, with evidence |
-| [Decision memory](decision-memory/SKILL.md) | A choice is made, corrected, or may already be settled | Searchable precedents and proposed principle changes |
-
-```mermaid
-flowchart LR
-    Ask["New ask or idea"] --> Research["Empirical research"]
-    Principles["Design principles"] --> Research
-    Goals["Project goals"] --> Research
-    Memory["Decision memory"] -->|"Precedents"| Research
-    Research --> Rights{"Decision rights"}
-    Rights -->|"Delegated"| Act["Agent decides and logs"]
-    Rights -->|"Not delegated"| Human["Agent recommends; human decides"]
-    Act --> Memory
-    Human -->|"Choice and reason"| Memory
-    Memory -->|"Measured agreement"| Rights
-    Memory -.->|"Proposed changes"| Principles
-```
-
-Expect to stay in the loop at first. Write the principles and goals with your agent, keep every decision class at `ask`, and log its choice before you give yours. When a reversible class shows enough agreement, the [autonomy gate](decision-rights/references/gate-contract.md) reports it as eligible and you choose whether to delegate it. A critical error returns it to you.
-
-```bash
-python scripts/install.py --dest ~/.claude/skills design-principles project-goals empirical-research decision-rights decision-memory
-```
-
-In Claude Code, invoke them as `/design-principles`, `/project-goals`, and so on. For other hosts, change `--dest` as described under [installation](#installation).
-
-## Choose a lifecycle skill
+## Choose a skill
 
 Start with the problem in front of you. Load one primary skill and only the supporting material needed for the next decision.
 
 | Skill | Use it when | Expected result |
 |---|---|---|
+| [design-principles](design-principles/SKILL.md) | Resolve recurring trade-offs with durable project rules | A scoped rule, counterexample and exception owner |
+| [project-goals](project-goals/SKILL.md) | Connect subsystem metrics to the outcome users need | An outcome metric, denominator, subsystem signal and safety limit |
+| [empirical-research](empirical-research/SKILL.md) | Test a proposal against a baseline and project constraints | A matched comparison with a stopping rule and evidence limits |
+| [decision-boundaries](decision-boundaries/SKILL.md) | Define when to act, ask for approval or stop | An explicit act, ask or stop decision with the missing authority identified |
+| [decision-evals](decision-evals/SKILL.md) | Test when an agent should decide, defer or stop | A held-out decision test with paired exceptions and explicit escalation criteria |
+| [decision-memory](decision-memory/SKILL.md) | A choice is made, corrected, or may already be settled | Searchable precedents, reasons and proposed principle changes |
 | [Routing](software-factory-routing/SKILL.md) | Work crosses several lifecycle stages | Smallest useful route and next action |
 | [Specification](software-factory-specification/SKILL.md) | Intent or acceptance behavior is ambiguous | Observable contract and acceptance examples |
 | [Planning](software-factory-planning/SKILL.md) | Changes have dependencies or architecture tradeoffs | Reversible increments and evidence gates |
@@ -81,7 +68,7 @@ Start with the problem in front of you. Load one primary skill and only the supp
 | [Outcome validation](software-factory-outcome-validation/SKILL.md) | Deciding whether the intended result was achieved | Accept, accept with conditions, hold, or insufficient evidence |
 | [Improvement](software-factory-improvement/SKILL.md) | Iterating on a skill, prompt, retrieval, or workflow | Bounded attempt ledger and evidence-based candidate selection |
 
-Each lifecycle folder uses the full name `software-factory-<name>`; the elemental skills have no prefix. Skills are independent: the router is optional, and a small fix does not require every phase.
+Each folder uses the full name `software-factory-<name>`. Skills are independent: the router is optional, and a small fix does not require every phase.
 
 ## Installation
 
@@ -113,20 +100,27 @@ Change `--dest` for your host:
 
 See the [integration guide](docs/AGENT-INTEGRATION.md) for project paths, official sources, Windows examples, optional Codex skill-installer usage, and manual use in other agents. The paths are documentation-checked; end-to-end testing in every listed host has not been performed. Installation does not grant tool permissions or configure model access.
 
-### Choose an installation set
+### Install the project skills
 
-The commands above install a starter set, not the entire collection. Add only the capabilities your work needs by passing their full names to the same installer.
+Replace the destination with your host’s skill directory.
 
-| Set | Skill names, prefixed with `software-factory-` except the elemental set |
+```bash
+python scripts/install.py --dest /path/to/skills design-principles project-goals empirical-research decision-boundaries decision-evals decision-memory
+```
+
+### Choose a delivery set
+
+The delivery sets below use a separate naming convention. Add only the capabilities your work needs by passing their full names to the same installer.
+
+| Set | Skill names, each prefixed with `software-factory-` |
 |---|---|
-| Elemental (no prefix) | design-principles, project-goals, empirical-research, decision-rights, decision-memory |
 | Delivery starter | routing, specification, planning, implementation, review |
 | Consumer and risk checks | interfaces, security, performance |
 | Assurance and acceptance | verification, evals, outcome-validation |
 | Release and runtime | delivery, operations |
 | Context and improvement | context, improvement |
 
-All 20 skills are in [catalog.json](catalog.json). Installing a skill makes it available; it does not mean it must be loaded for every task.
+All 21 skills are in [catalog.json](catalog.json). Installing a skill makes it available; it does not mean it must be loaded for every task.
 
 ### Installation behavior
 
@@ -141,6 +135,11 @@ A compatible agent host loads the skills and uses the project's tools. The model
 ```mermaid
 flowchart TB
     Request["Requested outcome and authorized scope"] --> Route["Routing"]
+    Route --> Principles["Design principles"] --> Goals["Project goals"]
+    Goals --> Research["Empirical research"] --> Bounds["Decision boundaries"]
+    Bounds --> Cases["Decision evals"]
+    Cases -. "Review exceptions" .-> Principles
+    Cases --> Spec
     subgraph Define["DEFINE"]
         Spec["Specification"] --> Plan["Planning"]
     end
@@ -195,7 +194,7 @@ flowchart TB
 
 Evidence travels with the artifact: requirement ID → implementation revision → case/grader identity → run/trace → observed state → acceptance decision. A pre-release recommendation and a validated production outcome are different decisions. Deployment remains within authorized scope.
 
-See the [complete architecture and handoff contracts](docs/ARCHITECTURE.md) and [examples for all 20 skills](docs/EXAMPLES.md).
+See the [complete architecture and handoff contracts](docs/ARCHITECTURE.md) and [examples for all 21 skills](docs/EXAMPLES.md).
 
 ## Evaluation-driven improvement
 
@@ -228,7 +227,7 @@ Stop when the target is reached, the budget is exhausted, or progress stalls. Fi
 
 ## Practical examples
 
-Each example selects a path through the lifecycle. See [20 skill-specific prompts and expected outputs](docs/EXAMPLES.md).
+Each example selects a path through the lifecycle. See [21 skill-specific prompts and expected outputs](docs/EXAMPLES.md).
 
 **A refund timed out after submission**
 
@@ -269,14 +268,13 @@ python -m unittest discover -s benchmark -p "test_*.py" -v
 | Evidence | Status |
 |---|---|
 | Catalog, metadata, standalone reference checks | Executed locally |
-| Installer, packaging, promotion-gate, and autonomy-gate tests | Executed locally; see [validation record](docs/VALIDATION.md) |
+| Installer, packaging, and promotion-gate tests | Executed locally; see [validation record](docs/VALIDATION.md) |
 | Existing benchmark harness tests | Executed locally; 9 passed |
 | Cross-platform repository CI | Windows/Linux × Python 3.10/3.12 passed for the lifecycle upgrade; [recorded run](https://github.com/bijit-ghosh/Agent-Skills/actions/runs/42814103410). See the badge for current status. |
 | Astra / Opus model benchmark | Historical preflight blocked; 0 inference calls |
-| Elemental skills improving agent decisions or autonomy | Not established; scenarios designed, not executed |
 | Lower token use, production effectiveness, or superiority over another collection | Not established |
 
-The benchmark's `full` condition means the **verification, evals, and outcome-validation subset**; lifecycle coverage is tracked separately in [21 designed scenarios](evals/README.md). Its 10 public synthetic cases are a smoke benchmark, not a protected final set. See [protocol and recorded results](benchmark/README.md).
+The benchmark's `full` condition means the **verification, evals, and outcome-validation subset**; lifecycle coverage is tracked separately in [22 designed scenarios](evals/README.md). Its 10 public synthetic cases are a smoke benchmark, not a protected final set. See [protocol and recorded results](benchmark/README.md).
 
 ## Ownership, reference, and contributions
 

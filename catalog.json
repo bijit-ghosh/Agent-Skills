@@ -3,31 +3,6 @@
   "owner": "bijit-ghosh",
   "skills": [
     {
-      "name": "design-principles",
-      "path": "design-principles",
-      "description": "Create, apply, or revise a project's durable design principles: the ranked tradeoffs an agent uses to decide without asking. Use when recurring judgment calls lack a rule, principles conflict, or a decision needs justifying; not for one-off requirements or code style a linter can enforce."
-    },
-    {
-      "name": "project-goals",
-      "path": "project-goals",
-      "description": "Define how success is measured for a whole project and each of its subsystems, with baselines, targets, guardrails, and owners. Use when setting or revising goals, choosing what to work on next, or checking that subsystem metrics serve the project; not for one change's acceptance criteria."
-    },
-    {
-      "name": "empirical-research",
-      "path": "empirical-research",
-      "description": "Research a new ask, idea, or technology against the project's principles, goals, and existing skills, then settle the deciding claim with a small experiment. Use before committing to an unfamiliar approach or when sources disagree; not for tuning an existing workflow or for facts one lookup answers."
-    },
-    {
-      "name": "decision-rights",
-      "path": "decision-rights",
-      "description": "Define which decisions an agent may make alone, which it must report, and which need a human, then widen or narrow that authority by measured agreement with human decisions. Use when setting autonomy levels, when an agent asks too often or oversteps, or before unattended work."
-    },
-    {
-      "name": "decision-memory",
-      "path": "decision-memory",
-      "description": "Record consequential decisions, human corrections, and their outcomes, and recall them before deciding again. Use when a choice is made or reversed, a human corrects an agent, a question may already be settled, or lessons should become principles; not for compressing one task's working context."
-    },
-    {
       "name": "software-factory-routing",
       "path": "software-factory-routing",
       "description": "Route a multi-stage software-factory task to the smallest useful set of skills; use when work spans discovery, implementation, assurance, or release."
@@ -101,6 +76,36 @@
       "name": "software-factory-outcome-validation",
       "path": "software-factory-outcome-validation",
       "description": "Validate whether a software-factory change achieved the intended business outcome and whether release or production evidence supports acceptance. Use for acceptance reviews, residual-risk decisions, runtime-control validation, and post-release outcome checks; not merely checking that tests passed."
+    },
+    {
+      "name": "design-principles",
+      "path": "design-principles",
+      "description": "Use when a team needs a durable rule for a recurring design trade-off or conflicting architectural choices."
+    },
+    {
+      "name": "project-goals",
+      "path": "project-goals",
+      "description": "Use when defining project success, connecting subsystem objectives to user outcomes or checking whether a local metric is misleading."
+    },
+    {
+      "name": "empirical-research",
+      "path": "empirical-research",
+      "description": "Use when a proposed change needs a falsifiable comparison against current behavior and the project’s principles and goals."
+    },
+    {
+      "name": "decision-boundaries",
+      "path": "decision-boundaries",
+      "description": "Use before delegating a consequential action, extending authority to a worker or resuming work after permissions may have changed."
+    },
+    {
+      "name": "decision-evals",
+      "path": "decision-evals",
+      "description": "Use when deciding whether to delegate a class of decisions or after an agent makes a consequential mistake or misses an escalation."
+    },
+    {
+      "name": "decision-memory",
+      "path": "decision-memory",
+      "description": "Record consequential decisions, human corrections, and their outcomes, and recall them before deciding again. Use when a choice is made or reversed, a human corrects an agent, a question may already be settled, or lessons should become principles; not for compressing one task's working context."
     }
   ]
 }
