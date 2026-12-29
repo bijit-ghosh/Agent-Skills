@@ -45,6 +45,8 @@ Windows PowerShell example:
 python scripts/install.py --dest 'C:\Projects\YourApp\.gemini\skills' software-factory-context software-factory-improvement
 ```
 
+To install the full catalog in a fresh destination, pass `--all` in place of the skill names. Combining `--all` with names is an error.
+
 The installer copies whole folders, rejects unknown names, refuses existing destinations, and rolls back folders it created if copying fails. It does not configure model access, enable tools, edit host settings, or update an existing installation silently. Use [catalog.json](../catalog.json) for available names and [installation sets](../README.md#choose-a-delivery-set) for suggested groupings.
 
 In Codex, the optional built-in installer remains an alternative:

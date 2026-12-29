@@ -45,11 +45,14 @@ flowchart TB
     Sec --> Verify
     Perf --> Verify
     Outcome --> Decision{"Criteria met and evidence current?"}
-    Decision -->|"Yes"| Delivery
+    Decision -->|"Yes, with release approval"| Delivery
     Decision -->|"No"| Gap["Classify defect or missing evidence"]
     Gap --> Route
     Ops --> Feedback["Observed outcomes and failure traces"]
-    Feedback --> Improve["Improvement"]
+    Feedback --> Live["Outcome validation against release ID and observation window"]
+    Live -->|"Missing evidence"| Ops
+    Live -->|"Confirmed gap"| Improve["Improvement"]
+    Live -->|"Target met"| Done["Record outcome and stop"]
     Improve -->|"Bounded candidate"| Route
     Context["Context: scoped retrieval and evidence identity"] -.-> Define
     Context -.-> Build

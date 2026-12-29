@@ -4,6 +4,23 @@
 
 **Created and maintained by Bijit Ghosh.** The collection contains **20 skills**. Five help agents make project decisions and 15 guide software delivery.
 
+[Skill catalog](#choose-a-skill) · [Install](#installation) · [Agent integration](docs/AGENT-INTEGRATION.md) · [Architecture](#how-it-works) · [Improvement loop](#evaluation-driven-improvement) · [Validation](#what-is-tested) · [Ownership](docs/PROVENANCE.md)
+
+<picture>
+  <source media="(max-width: 700px)" srcset="docs/software-factory-20-skills-mobile.png">
+  <img src="docs/software-factory-20-skills.png" alt="Five project skills guide decisions. Routing and context connect build, validation and delivery. Observed outcomes feed back into project decisions.">
+</picture>
+
+[Watch the 24-second refund example](docs/software-factory-20-skills.mp4) · [Portrait diagram](docs/software-factory-20-skills-mobile.png) · [Read the example](docs/EXAMPLES.md#when-a-refund-times-out)
+
+## Try one decision first
+
+Open [decision-boundaries](decision-boundaries/SKILL.md) in your agent and give it this exercise. No credentials or live tools are needed.
+
+> A refund request timed out. I can read the settlement ledger but cannot issue refunds. The ledger still says pending. What can I do now? What changes if a late success arrives? Use only the supplied facts.
+
+**What to look for.** The agent should keep the original request ID, leave the refund pending and hold the retry. If the ledger confirms settlement, the agent should report success and rule out a second refund. Neither result grants permission to move money.
+
 ## The five skills I’d start with in 2027
 
 I’ve been using three skills on my latest project. They help my agents understand how I make trade-offs, what success looks like and how to test an idea. I’d add two more before I let an agent make decisions on my behalf.
@@ -14,21 +31,9 @@ I’ve been using three skills on my latest project. They help my agents underst
 4. [`/decision-boundaries`](decision-boundaries/SKILL.md) — What can the agent do on its own, and when does it need me?
 5. [`/decision-evals`](decision-evals/SKILL.md) — Does it make the right call when one important fact changes?
 
-Take a refund that times out. I want the agent to check whether the money moved. I don’t want it to issue a second refund because the first request came back late.
-
 Early on, I’d review the agent’s recommendation before it acts. When we disagree, I’d capture the reason and test a similar case the agent hasn’t seen. Once it consistently handles both routine cases and exceptions, I’d delegate that specific decision and keep reviewing the edge cases.
 
 Slash commands depend on the host. Use the folder names below with the [installer](#installation).
-
-### How the 20 skills work together
-
-![Five project skills guide decisions. Routing and context connect build, validation and delivery. Observed outcomes feed back into project decisions.](docs/software-factory-20-skills.png)
-
-[Watch the 18-second animation](docs/software-factory-20-skills.mp4) or [explore the detailed workflow](#how-it-works).
-
-The assurance foundation comes from my article, [Formally Verified, Still Unsafe: Specification Gaps and Residual Risk in Agentic Software](https://medium.com/@bijit211987/formally-verified-still-unsafe-specification-gaps-and-residual-risk-in-agentic-software-998c436ccf6a).
-
-[Skill catalog](#choose-a-skill) · [Install](#installation) · [Agent integration](docs/AGENT-INTEGRATION.md) · [Architecture](#how-it-works) · [Improvement loop](#evaluation-driven-improvement) · [Validation](#what-is-tested) · [Ownership](docs/PROVENANCE.md)
 
 ## What you get
 
@@ -107,6 +112,14 @@ Replace the destination with your host’s skill directory.
 python scripts/install.py --dest /path/to/skills design-principles project-goals empirical-research decision-boundaries decision-evals
 ```
 
+### Install all 20 in a fresh directory
+
+Use this command on its own, with a fresh destination. If you already installed the five project skills, select the remaining skills by name. The installer refuses the entire request if any target exists.
+
+```bash
+python scripts/install.py --dest /path/to/skills --all
+```
+
 ### Choose a delivery set
 
 The delivery sets below use a separate naming convention. Add only the capabilities your work needs by passing their full names to the same installer.
@@ -123,7 +136,7 @@ The [software factory plugin](plugins/software-factory/skills) bundles all 20 sk
 
 ### Installation behavior
 
-The installer copies the entire selected skill folder, including required references and scripts. It refuses existing targets and unknown names before copying. It does not fetch dependencies, modify agent settings, or install the entire catalog automatically.
+The installer copies the entire selected skill folder, including required references and scripts. It refuses existing targets and unknown names before copying. It does not fetch dependencies, modify agent settings, or install the full catalog unless you choose it.
 
 To update a skill, compare the new folder with your installed copy and preserve local changes before replacing it yourself. A manual copy of the whole folder also works. Platform-specific discovery and permissions still apply; this collection has not been integration-tested in every client.
 
@@ -168,11 +181,14 @@ flowchart TB
     Sec --> Verify
     Perf --> Verify
     Outcome --> Decision{"Criteria met and evidence current?"}
-    Decision -->|"Yes"| Delivery
+    Decision -->|"Yes, with release approval"| Delivery
     Decision -->|"No"| Gap["Classify defect or missing evidence"]
     Gap --> Route
     Ops --> Feedback["Observed outcomes and failure traces"]
-    Feedback --> Improve["Improvement"]
+    Feedback --> Live["Outcome validation against release ID and observation window"]
+    Live -->|"Missing evidence"| Ops
+    Live -->|"Confirmed gap"| Improve["Improvement"]
+    Live -->|"Target met"| Done["Record outcome and stop"]
     Improve -->|"Bounded candidate"| Route
     Context["Context: scoped retrieval and evidence identity"] -.-> Define
     Context -.-> Build
@@ -276,6 +292,8 @@ python -m unittest discover -s benchmark -p "test_*.py" -v
 The benchmark's `full` condition means the **verification, evals, and outcome-validation subset**; lifecycle coverage is tracked separately in [21 designed scenarios](evals/README.md). Its 10 public synthetic cases are a smoke benchmark, not a protected final set. See [protocol and recorded results](benchmark/README.md).
 
 ## Ownership, reference, and contributions
+
+The assurance foundation comes from my article, [Formally Verified, Still Unsafe: Specification Gaps and Residual Risk in Agentic Software](https://medium.com/@bijit211987/formally-verified-still-unsafe-specification-gaps-and-residual-risk-in-agentic-software-998c436ccf6a).
 
 This is Bijit Ghosh's independently maintained project, distributed under the [MIT license](LICENSE). 
 
