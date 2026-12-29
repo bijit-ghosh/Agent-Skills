@@ -2,7 +2,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "software-factory",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "20 reusable project and software delivery skills covering decision-making, specification, implementation, verification, evaluation, security, delivery, operations, and continuous improvement.",
   "author": {
     "name": "Bijit Ghosh"
@@ -13,8 +13,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Bijit Agent Skills",
-        "shortDescription": "AI Software Factory and Agent Engineering Skills",
-        "longDescription": "A collection of reusable AI-native software engineering skills covering agent orchestration, software factory workflows, implementation, verification, security, evaluation, continuous learning, and enterprise-grade delivery.",
+        "shortDescription": "20 project and software delivery skills",
+        "longDescription": "Five project skills guide principles, goals, research, delegation and decision evaluation. Fifteen delivery skills cover software planning, implementation, verification, release and improvement.",
         "developerName": "Bijit Ghosh",
         "category": "Developer Tools"
       }

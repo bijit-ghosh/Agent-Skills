@@ -1,0 +1,3 @@
+interface:
+  display_name: "Empirical Research"
+  short_description: "Test a proposal against a baseline and project constraints"
