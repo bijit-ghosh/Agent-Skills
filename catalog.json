@@ -76,7 +76,31 @@
       "name": "software-factory-outcome-validation",
       "path": "software-factory-outcome-validation",
       "description": "Validate whether a software-factory change achieved the intended business outcome and whether release or production evidence supports acceptance. Use for acceptance reviews, residual-risk decisions, runtime-control validation, and post-release outcome checks; not merely checking that tests passed."
+    },
+    {
+      "name": "design-principles",
+      "path": "design-principles",
+      "description": "Use when a team needs a durable rule for a recurring design trade-off or conflicting architectural choices."
+    },
+    {
+      "name": "project-goals",
+      "path": "project-goals",
+      "description": "Use when defining project success, connecting subsystem objectives to user outcomes or checking whether a local metric is misleading."
+    },
+    {
+      "name": "empirical-research",
+      "path": "empirical-research",
+      "description": "Use when a proposed change needs a falsifiable comparison against current behavior and the project’s principles and goals."
+    },
+    {
+      "name": "decision-boundaries",
+      "path": "decision-boundaries",
+      "description": "Use before delegating a consequential action, extending authority to a worker or resuming work after permissions may have changed."
+    },
+    {
+      "name": "decision-evals",
+      "path": "decision-evals",
+      "description": "Use when deciding whether to delegate a class of decisions or after an agent makes a consequential mistake or misses an escalation."
     }
   ]
 }
-

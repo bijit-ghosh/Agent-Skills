@@ -1,0 +1,3 @@
+interface:
+  display_name: "Decision Evals"
+  short_description: "Test when an agent should decide, defer or stop"

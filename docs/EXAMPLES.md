@@ -1,9 +1,14 @@
-# Practical examples for all 15 skills
+# Practical examples for all 20 skills
 
-Use the full `software-factory-<name>` when referring to a skill in any compatible agent. Invocation syntax belongs to the host: use its skill selector, command, or an explicit request to read the installed skill. See [agent integration](AGENT-INTEGRATION.md); no example requires a particular provider. The examples are task requests, not reports of completed work. Provide the relevant repository or evidence and an explicit outcome; invoke only the skills the task needs.
+Use the five project names as shown. For delivery skills use the full `software-factory-<name>`. Invocation syntax belongs to the host: use its skill selector, command, or an explicit request to read the installed skill. See [agent integration](AGENT-INTEGRATION.md); no example requires a particular provider. The examples are task requests, not reports of completed work. Provide the relevant repository or evidence and an explicit outcome; invoke only the skills the task needs.
 
 | Skill | Example request | Expected output |
 |---|---|---|
+| [design-principles](../design-principles/SKILL.md) | Two teams disagree about retrying timed-out refunds. What rule should guide both? | A scoped rule, counterexample and exception owner |
+| [project-goals](../project-goals/SKILL.md) | Refund requests return faster, but customers wait longer for settlement. What should we measure? | An outcome metric, denominator, subsystem signal and safety limit |
+| [empirical-research](../empirical-research/SKILL.md) | Would automatic retries settle refunds sooner without increasing duplicates? | A matched comparison with a stopping rule and evidence limits |
+| [decision-boundaries](../decision-boundaries/SKILL.md) | A worker can inspect refunds. May it resubmit a timed-out payment after a restart? | An explicit act, ask or stop decision with the missing authority identified |
+| [decision-evals](../decision-evals/SKILL.md) | Can we delegate refund triage after ten correct routine cases? | A held-out decision test with paired exceptions and explicit escalation criteria |
 | [routing](../software-factory-routing/SKILL.md) | “This change spans an API, UI, and release. Identify the next useful step from the existing code and acceptance criteria.” | A minimal route, blocker, and next action |
 | [specification](../software-factory-specification/SKILL.md) | “Define acceptance behavior for refund retries, including a timeout after the payment provider commits.” | Requirement IDs, state transitions, duplicate prevention and reconciliation cases |
 | [planning](../software-factory-planning/SKILL.md) | “Plan this schema and API change while older clients remain live.” | Compatible increments, dependencies, decision evidence and rollback limits |

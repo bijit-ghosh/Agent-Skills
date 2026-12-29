@@ -16,6 +16,10 @@ Choose the next decision, not every available workflow.
 5. At a handoff, pass outcome, artifact revision, invariant IDs, unresolved uncertainty, evidence paths, and remaining budget. Reuse existing evidence only if its inputs and environment still match.
 6. Stop routing once the request is resolved. Do not turn a review into a rewrite or an implementation into an unrequested deployment.
 
+## Project decisions
+
+For a recurring trade-off use `design-principles`. For project or subsystem success measures use `project-goals`. Test a proposed change with `empirical-research`. Check permission to act with `decision-boundaries`. To decide whether a class of decisions is ready for delegation, use `decision-evals`. Skip these steps when the project already supplies the answer.
+
 ## Deliverable
 
 A short route with reason, next action, evidence needed, and stopping condition. Omit the route report for trivial tasks; perform the work.

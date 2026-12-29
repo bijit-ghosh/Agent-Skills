@@ -1,6 +1,6 @@
 # How the software factory works
 
-The collection has **15 skills across the delivery lifecycle**. Routing selects the next useful decision; context keeps that decision grounded; the remaining skills define, build, check, assess, deliver, observe, and improve the software. Start at the stage your task needs, and stop when the authorized outcome is complete.
+The collection has **20 skills across the delivery lifecycle**. Routing selects the next useful decision; context keeps that decision grounded; the remaining skills define, build, check, assess, deliver, observe, and improve the software. Start at the stage your task needs, and stop when the authorized outcome is complete.
 
 The workflow is agent- and provider-agnostic. A compatible host loads the skill instructions, uses its configured model, and invokes the project's tools under existing permissions. The same agent can apply several skills; separate agents are optional. Skill portability does not imply identical behavior across hosts or models.
 
@@ -11,6 +11,11 @@ The workflow is agent- and provider-agnostic. A compatible host loads the skill 
 ```mermaid
 flowchart TB
     Request["Requested outcome and authorized scope"] --> Route["Routing"]
+    Route --> Principles["Design principles"] --> Goals["Project goals"]
+    Goals --> Research["Empirical research"] --> Bounds["Decision boundaries"]
+    Bounds --> Cases["Decision evals"]
+    Cases -. "Review exceptions" .-> Principles
+    Cases --> Spec
     subgraph Define["DEFINE"]
         Spec["Specification"] --> Plan["Planning"]
     end
@@ -57,10 +62,15 @@ Security, performance, and formal techniques are selected according to the chang
 
 ### Responsibilities and handoffs
 
-All skill names below use the prefix `software-factory-`.
+Use the first five names as written. The remaining delivery skills use the prefix `software-factory-`.
 
 | Skill | Takes in | Produces | Typical next decision |
 |---|---|---|---|
+| [design-principles](../design-principles/SKILL.md) | Two decisions and a trade-off | A scoped rule, counterexample and exception owner | Which outcome matters? |
+| [project-goals](../project-goals/SKILL.md) | User need, baseline and constraints | An outcome metric, denominator, subsystem signal and safety limit | Which hypothesis needs testing? |
+| [empirical-research](../empirical-research/SKILL.md) | Proposal, current behavior and budget | A matched comparison with a stopping rule and evidence limits | Does the evidence justify a change? |
+| [decision-boundaries](../decision-boundaries/SKILL.md) | Grant, action, resource and expiry | An explicit act, ask or stop decision with the missing authority identified | Act, ask or stop? |
+| [decision-evals](../decision-evals/SKILL.md) | Owner labels and observed decisions | A held-out decision test with paired exceptions and explicit escalation criteria | Which decisions can be delegated? |
 | [routing](../software-factory-routing/SKILL.md) | Outcome, current artifacts, blocker, scope | Smallest useful skill route | Enter the needed stage |
 | [specification](../software-factory-specification/SKILL.md) | Intent, current behavior, authoritative constraints | Requirement IDs, behavior contract, acceptance examples | Plan dependencies or implement |
 | [planning](../software-factory-planning/SKILL.md) | Contract, code boundaries, unknowns | Runnable increments, tradeoffs, rollback limits | Build the next increment |
@@ -90,7 +100,7 @@ flowchart TB
         Context --> Model["Configured model or provider"]
         Model --> Tools["Host tools and permission checks"]
     end
-    Pack["Portable collection: 15 skills and local resources"] --> Discover
+    Pack["Portable collection: 20 skills and local resources"] --> Discover
     Tools --> Project["Project code, tests, browser, build and runtime"]
     Project --> Evidence["Artifact-bound results and traces"]
     Evidence --> Context
@@ -107,15 +117,15 @@ The [integration contract](AGENT-INTEGRATION.md#minimal-host-integration-contrac
 
 | Layer | Included implementation | What the adopting project supplies |
 |---|---|---|
-| Skill discovery | [catalog.json](../catalog.json), 15 `SKILL.md` folders, optional host display metadata | Agent/client discovery and model access |
+| Skill discovery | [catalog.json](../catalog.json), 20 `SKILL.md` folders, optional host display metadata | Agent/client discovery and model access |
 | Installation | [install.py](../scripts/install.py), explicit selection, overwrite refusal | Chosen destination and client configuration |
 | Repository quality | [validate.py](../scripts/validate.py), [utility tests](../tests/test_tools.py), [CI](../.github/workflows/validate.yml) | Project-specific source, integration tests, and build tooling |
 | Assurance smoke evaluation | [benchmark runner](../benchmark/run.py), 10 public decision cases | Credentials for the runner's OpenAI/Anthropic adapters and authorized inference budget |
-| Lifecycle behavioral evaluation | [16 public scenarios](../evals/scenarios.json) | Controlled fixture projects, execution, trace grading, final cases |
+| Lifecycle behavioral evaluation | [21 public scenarios](../evals/scenarios.json) | Controlled fixture projects, execution, trace grading, final cases |
 | Candidate screening | [offline promotion gate](../software-factory-improvement/scripts/promotion_gate.py) | Authentic measurements, statistical checks, protected policy and final evaluation |
 | Persistent improvement and operations | Workflow guidance in skills and this guide | Scheduler, durable controller, storage, permissions, telemetry, rollout and recovery |
 
-The benchmark covers the verification/evals/outcome-validation subset. Its `full` condition loads that subset, not the entire catalog. The lifecycle scenarios cover all 15 skills but are designed cases, not completed model trials.
+The benchmark covers the verification/evals/outcome-validation subset. Its `full` condition loads that subset, not the entire catalog. The lifecycle scenarios cover all 20 skills but are designed cases, not completed model trials.
 
 ## 4. Context, authority, and evidence
 

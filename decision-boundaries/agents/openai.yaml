@@ -1,0 +1,3 @@
+interface:
+  display_name: "Decision Boundaries"
+  short_description: "Define when to act, ask for approval or stop"
