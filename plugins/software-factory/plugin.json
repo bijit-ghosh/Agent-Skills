@@ -3,7 +3,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "software-factory",
   "version": "1.0.0",
-  "description": "21 reusable project and software delivery skills covering decision-making, specification, implementation, verification, evaluation, security, delivery, operations, and continuous improvement.",
+  "description": "20 reusable project and software delivery skills covering decision-making, specification, implementation, verification, evaluation, security, delivery, operations, and continuous improvement.",
   "author": {
     "name": "Bijit Ghosh"
   },

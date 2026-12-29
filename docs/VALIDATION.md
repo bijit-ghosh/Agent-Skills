@@ -26,14 +26,14 @@ The [CI workflow](../.github/workflows/validate.yml) executed successfully on Wi
 
 The [16 lifecycle scenarios](../evals/README.md) are designed but unexecuted. Existing [provider preflight records](../benchmark/README.md) remain blocked with zero inference calls. A protected final evaluation and an authenticated live model run are separate work.
 
-## Decision memory and autonomy gate, 29 December 2026
+## Decision log and autonomy gate, 29 December 2026
 
-Everything above describes the 15-skill revision. With `decision-memory` and the `decision-evals` autonomy gate added, these checks ran locally on Linux:
+Everything above describes the 15-skill revision. With the five project skills, and the `decision-evals` decision log and autonomy gate, added, these checks ran locally on Linux:
 
 | Check | Observed result |
 |---|---|
-| `python scripts/validate.py` | Passed with 21 catalog entries |
+| `python scripts/validate.py` | Passed with 20 catalog entries |
 | `python -m unittest discover -s tests -v` | 28 passed, including 9 autonomy-gate tests |
 | `python -m unittest discover -s benchmark -p "test_*.py" -v` | 9 passed |
 
-The gate tests use synthetic records. No model session has exercised `decision-memory` or the gate, and scenario L22 is designed but unexecuted. Whether they improve decisions or allow more autonomy is not established.
+The gate tests use synthetic records. No model session has exercised the decision log or the gate, and scenario L22 is designed but unexecuted. Whether they improve decisions or allow more autonomy is not established.

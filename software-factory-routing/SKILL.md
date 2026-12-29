@@ -18,7 +18,7 @@ Choose the next decision, not every available workflow.
 
 ## Project decisions
 
-For a recurring trade-off use `design-principles`. For project or subsystem success measures use `project-goals`. Test a proposed change with `empirical-research`. Check permission to act with `decision-boundaries`. To decide whether a class of decisions is ready for delegation, use `decision-evals`. To record or look up a decision and its reasons use `decision-memory`. Skip these steps when the project already supplies the answer.
+For a recurring trade-off use `design-principles`. For project or subsystem success measures use `project-goals`. Test a proposed change with `empirical-research`. Check permission to act with `decision-boundaries`. To decide whether a class of decisions is ready for delegation, use `decision-evals`. Skip these steps when the project already supplies the answer.
 
 ## Deliverable
 

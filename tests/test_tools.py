@@ -159,7 +159,7 @@ class AutonomyTests(unittest.TestCase):
         self.assertEqual(autonomy.decide(None, [])['reason'], 'invalid_policy')
 
     def test_documented_record_is_accepted_by_gate(self):
-        documented = (ROOT / 'decision-memory/SKILL.md').read_text(encoding='utf-8')
+        documented = (ROOT / 'decision-evals/references/decision-log.md').read_text(encoding='utf-8')
         record = json.loads(documented.split('```json')[1].split('```')[0])
         contract = (ROOT / 'decision-evals/references/gate-contract.md').read_text(encoding='utf-8')
         policy = json.loads(contract.split('```json')[1].split('```')[0])

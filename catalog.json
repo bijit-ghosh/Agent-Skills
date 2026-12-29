@@ -101,11 +101,6 @@
       "name": "decision-evals",
       "path": "decision-evals",
       "description": "Use when deciding whether to delegate a class of decisions or after an agent makes a consequential mistake or misses an escalation."
-    },
-    {
-      "name": "decision-memory",
-      "path": "decision-memory",
-      "description": "Record consequential decisions, human corrections, and their outcomes, and recall them before deciding again. Use when a choice is made or reversed, a human corrects an agent, a question may already be settled, or lessons should become principles; not for compressing one task's working context."
     }
   ]
 }

@@ -1,8 +1,8 @@
 # Agent Skills for Software Factories
 
-[![Validation](https://github.com/bijit-ghosh/Agent-Skills/actions/workflows/validate.yml/badge.svg)](https://github.com/bijit-ghosh/Agent-Skills/actions/workflows/validate.yml) · [MIT licensed](LICENSE) · **21 focused skills** · **Agent-agnostic workflows**
+[![Validation](https://github.com/bijit-ghosh/Agent-Skills/actions/workflows/validate.yml/badge.svg)](https://github.com/bijit-ghosh/Agent-Skills/actions/workflows/validate.yml) · [MIT licensed](LICENSE) · **20 focused skills** · **Agent-agnostic workflows**
 
-**Created and maintained by Bijit Ghosh.** Six project skills for deciding what to do, plus 15 software delivery skills for getting it done.
+**Created and maintained by Bijit Ghosh.** Five project skills for deciding what to do, plus 15 software delivery skills for getting it done.
 
 ## The five skills I’d start with in 2027
 
@@ -32,9 +32,9 @@ The assurance foundation comes from my article, [Formally Verified, Still Unsafe
 
 ## What you get
 
-- **21 independently installable skills**, covering the lifecycle from intent to observed outcome.
+- **20 independently installable skills**, covering the lifecycle from intent to observed outcome.
 - A [machine-readable catalog](catalog.json), an installer that refuses overwrites, and repository validation utilities.
-- A deterministic [development promotion gate](software-factory-improvement/scripts/promotion_gate.py) for screening candidate improvements, and an [autonomy gate](decision-evals/references/gate-contract.md) for screening which decisions an agent could take over.
+- A deterministic [development promotion gate](software-factory-improvement/scripts/promotion_gate.py) for screening candidate improvements, and an [autonomy gate](decision-evals/references/gate-contract.md) for screening which decisions an agent could take over, based on a [decision log](decision-evals/references/decision-log.md) of its choices and your corrections.
 - A [public smoke benchmark](benchmark/README.md), [22 lifecycle review scenarios](evals/README.md), utility tests, and a Windows/Linux CI workflow.
 - A detailed [architecture and assurance guide](docs/ARCHITECTURE.md) covering evidence flow, trust boundaries, recovery, and durable state.
 
@@ -51,7 +51,6 @@ Start with the problem in front of you. Load one primary skill and only the supp
 | [empirical-research](empirical-research/SKILL.md) | Test a proposal against a baseline and project constraints | A matched comparison with a stopping rule and evidence limits |
 | [decision-boundaries](decision-boundaries/SKILL.md) | Define when to act, ask for approval or stop | An explicit act, ask or stop decision with the missing authority identified |
 | [decision-evals](decision-evals/SKILL.md) | Test when an agent should decide, defer or stop | A held-out decision test with paired exceptions and explicit escalation criteria |
-| [decision-memory](decision-memory/SKILL.md) | A choice is made, corrected, or may already be settled | Searchable precedents, reasons and proposed principle changes |
 | [Routing](software-factory-routing/SKILL.md) | Work crosses several lifecycle stages | Smallest useful route and next action |
 | [Specification](software-factory-specification/SKILL.md) | Intent or acceptance behavior is ambiguous | Observable contract and acceptance examples |
 | [Planning](software-factory-planning/SKILL.md) | Changes have dependencies or architecture tradeoffs | Reversible increments and evidence gates |
@@ -100,12 +99,12 @@ Change `--dest` for your host:
 
 See the [integration guide](docs/AGENT-INTEGRATION.md) for project paths, official sources, Windows examples, optional Codex skill-installer usage, and manual use in other agents. The paths are documentation-checked; end-to-end testing in every listed host has not been performed. Installation does not grant tool permissions or configure model access.
 
-### Install the project skills
+### Install the five project skills
 
 Replace the destination with your host’s skill directory.
 
 ```bash
-python scripts/install.py --dest /path/to/skills design-principles project-goals empirical-research decision-boundaries decision-evals decision-memory
+python scripts/install.py --dest /path/to/skills design-principles project-goals empirical-research decision-boundaries decision-evals
 ```
 
 ### Choose a delivery set
@@ -120,7 +119,7 @@ The delivery sets below use a separate naming convention. Add only the capabilit
 | Release and runtime | delivery, operations |
 | Context and improvement | context, improvement |
 
-All 21 skills are in [catalog.json](catalog.json). Installing a skill makes it available; it does not mean it must be loaded for every task.
+All 20 skills are in [catalog.json](catalog.json). Installing a skill makes it available; it does not mean it must be loaded for every task.
 
 ### Installation behavior
 
@@ -194,7 +193,7 @@ flowchart TB
 
 Evidence travels with the artifact: requirement ID → implementation revision → case/grader identity → run/trace → observed state → acceptance decision. A pre-release recommendation and a validated production outcome are different decisions. Deployment remains within authorized scope.
 
-See the [complete architecture and handoff contracts](docs/ARCHITECTURE.md) and [examples for all 21 skills](docs/EXAMPLES.md).
+See the [complete architecture and handoff contracts](docs/ARCHITECTURE.md) and [examples for all 20 skills](docs/EXAMPLES.md).
 
 ## Evaluation-driven improvement
 
@@ -227,7 +226,7 @@ Stop when the target is reached, the budget is exhausted, or progress stalls. Fi
 
 ## Practical examples
 
-Each example selects a path through the lifecycle. See [21 skill-specific prompts and expected outputs](docs/EXAMPLES.md).
+Each example selects a path through the lifecycle. See [20 skill-specific prompts and expected outputs](docs/EXAMPLES.md).
 
 **A refund timed out after submission**
 
