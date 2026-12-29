@@ -1,9 +1,14 @@
-# Practical examples for all 15 skills
+# Practical examples for all 20 skills
 
-Use the full `software-factory-<name>` when referring to a skill in any compatible agent. Invocation syntax belongs to the host: use its skill selector, command, or an explicit request to read the installed skill. See [agent integration](AGENT-INTEGRATION.md); no example requires a particular provider. The examples are task requests, not reports of completed work. Provide the relevant repository or evidence and an explicit outcome; invoke only the skills the task needs.
+Use the full `software-factory-<name>` when referring to a lifecycle skill in any compatible agent; the five elemental skills have no prefix. Invocation syntax belongs to the host: use its skill selector, command, or an explicit request to read the installed skill. See [agent integration](AGENT-INTEGRATION.md); no example requires a particular provider. The examples are task requests, not reports of completed work. Provide the relevant repository or evidence and an explicit outcome; invoke only the skills the task needs.
 
 | Skill | Example request | Expected output |
 |---|---|---|
+| [design-principles](../design-principles/SKILL.md) | “Draft our design principles from past decisions and reverted changes, then test them on decisions you did not use.” | Ranked principles, replay results and open tradeoffs |
+| [project-goals](../project-goals/SKILL.md) | “Define how we measure success for this project and for the importer, search and billing subsystems.” | Linked measures, baselines, proposed targets and guardrails |
+| [empirical-research](../empirical-research/SKILL.md) | “Should we move search to this embedded engine? Check it against our principles and test the claim that decides it.” | Recommendation, experiment result and labeled claims |
+| [decision-rights](../decision-rights/SKILL.md) | “You ask me about every patch update. Work out what you could decide alone and what evidence you need.” | Decision classes, levels, limits and gate results |
+| [decision-memory](../decision-memory/SKILL.md) | “I overruled your schema choice. Record why, and check whether our principles should change.” | Decision record, related precedents and any proposed principle change |
 | [routing](../software-factory-routing/SKILL.md) | “This change spans an API, UI, and release. Identify the next useful step from the existing code and acceptance criteria.” | A minimal route, blocker, and next action |
 | [specification](../software-factory-specification/SKILL.md) | “Define acceptance behavior for refund retries, including a timeout after the payment provider commits.” | Requirement IDs, state transitions, duplicate prevention and reconciliation cases |
 | [planning](../software-factory-planning/SKILL.md) | “Plan this schema and API change while older clients remain live.” | Compatible increments, dependencies, decision evidence and rollback limits |
@@ -21,6 +26,10 @@ Use the full `software-factory-<name>` when referring to a skill in any compatib
 | [improvement](../software-factory-improvement/SKILL.md) | “Test one retrieval change with a fixed quality floor, protected final cases and a three-attempt budget.” | Attempt ledger, retained incumbent or candidate, stop reason and final evidence |
 
 ## Combine skills around a concrete task
+
+### Prepare a project for more autonomous agents
+
+Start with project-goals and design-principles, using real decisions and asking the owner about open tradeoffs. Use decision-rights to list recurring decision classes, all at `ask`. During normal work, decision-memory logs the agent's choice before the human's; empirical-research handles unfamiliar questions. Run the autonomy gate once a reversible class has enough reviewed decisions, and let the owner decide whether to delegate it.
 
 ### Build a feature
 

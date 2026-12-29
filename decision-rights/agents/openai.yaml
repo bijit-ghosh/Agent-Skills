@@ -1,0 +1,3 @@
+interface:
+  display_name: "Decision Rights"
+  short_description: "Grant agent autonomy on measured evidence"

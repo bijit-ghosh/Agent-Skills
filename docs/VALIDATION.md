@@ -25,3 +25,16 @@ The [CI workflow](../.github/workflows/validate.yml) executed successfully on Wi
 - Live provider API integration or end-to-end compatibility with every agent client. The [integration guide](AGENT-INTEGRATION.md) records documentation-checked discovery paths separately from executed checks.
 
 The [16 lifecycle scenarios](../evals/README.md) are designed but unexecuted. Existing [provider preflight records](../benchmark/README.md) remain blocked with zero inference calls. A protected final evaluation and an authenticated live model run are separate work.
+
+## Elemental skills, 29 December 2026
+
+Everything above describes the earlier 15-skill revision. After adding five elemental skills and the autonomy gate, these checks ran locally on Linux:
+
+| Check | Observed result |
+|---|---|
+| `python scripts/validate.py` | Passed with 20 catalog entries |
+| `python -m unittest discover -s tests -v` | 28 passed, including 9 autonomy-gate tests |
+| `python -m unittest discover -s benchmark -p "test_*.py" -v` | 9 passed |
+| Install the five skills to a temporary directory and run the installed gate | Passed for one eligible log and one unreadable input |
+
+The test records are synthetic. No model session has exercised the new skills, and their five scenarios (L17–L21) are designed but unexecuted. Whether they improve agent decisions or allow more autonomy is not established.
