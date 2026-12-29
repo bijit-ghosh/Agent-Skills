@@ -271,6 +271,7 @@ python -m unittest discover -s benchmark -p "test_*.py" -v
 | Existing benchmark harness tests | Executed locally; 9 passed |
 | Cross-platform repository CI | Windows/Linux × Python 3.10/3.12 passed for the 20-skill catalog; [recorded run](https://github.com/bijit-ghosh/Agent-Skills/actions/runs/52517557402). See the badge for current status. |
 | Astra / Opus model benchmark | Historical preflight blocked; 0 inference calls |
+| Five project skills in Claude Code | Four met more criteria than a no-skill baseline; little difference for decision-boundaries. Small self-written test; [results and limits](evals/project-skills/README.md) |
 | Lower token use, production effectiveness, or superiority over another collection | Not established |
 
 The benchmark's `full` condition means the **verification, evals, and outcome-validation subset**; lifecycle coverage is tracked separately in [22 designed scenarios](evals/README.md). Its 10 public synthetic cases are a smoke benchmark, not a protected final set. See [protocol and recorded results](benchmark/README.md).

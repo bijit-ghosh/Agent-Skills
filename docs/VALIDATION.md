@@ -40,4 +40,8 @@ With the decision log and autonomy gate added to `decision-evals`, these checks 
 | `python -m unittest discover -s tests -v` | 31 passed, including 9 autonomy-gate and 3 collection tests |
 | `python -m unittest discover -s benchmark -p "test_*.py" -v` | 9 passed |
 
-The gate tests use synthetic records. No model session has exercised the decision log or the gate, and scenario L22 is designed but unexecuted. Whether they improve decisions or allow more autonomy is not established.
+The gate tests use synthetic records. No model session has tested the decision log or the gate separately, and scenario L22 is designed but unexecuted. Whether they improve decisions or allow more autonomy is not established.
+
+## Project skills in live model sessions, 29 December 2026
+
+The five project skills ran in Claude Code against a no-skill baseline. All five loaded correctly. Four met more of the declared criteria than the baseline; decision-boundaries showed little difference. This is a small test with cases written alongside the skills, so it does not establish project-level benefit. See the [method, results and limits](../evals/project-skills/README.md). The 15 delivery skills have not been tested this way.
