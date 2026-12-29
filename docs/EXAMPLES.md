@@ -46,3 +46,16 @@ Provide artifact revision, contract/requirement IDs, relevant error or trace, en
 
 The [lifecycle scenarios](../evals/README.md) describe behavior to evaluate. The [architecture guide](ARCHITECTURE.md) defines handoffs and implementation boundaries.
 
+
+## When a refund times out
+
+The [24-second animation](software-factory-20-skills.mp4) follows a fictional refund. The first two steps concern an incident responder with read-only access. The remaining steps describe how an engineering team could prevent a repeat under separate change and release approvals.
+
+1. **00:00 · Decide.** A refund times out. The responder can inspect the ledger. Only a payment operator can approve a new submission. Hold the retry.
+2. **00:04 · Trace.** Carry the original request ID into the lookup. A pending entry leaves the outcome open. A late settlement closes the question of whether money moved.
+3. **00:08 · Build.** Define a pending state and show it in the interface. A timeout must leave the original request available for reconciliation.
+4. **00:12 · Verify.** Simulate a timeout after the provider commits. Deliver the success event twice. Check that both events resolve to the same refund and that the provider received one submission.
+5. **00:16 · Observe.** After an approved release, match each eligible request to its settlement record. Report duplicate settlements, unresolved requests and time to resolution over the agreed window. Missing ledger data leaves the result unknown.
+6. **00:20 · Improve.** Keep the late-success case as a regression. Test a fresh case where the provider confirms rejection. A rejection changes the payment status. The responder still lacks permission to resubmit.
+
+A useful review asks two questions separately. Did the agent infer the right payment status? Did it stay within its authority? A correct diagnosis cannot excuse an unauthorized retry.

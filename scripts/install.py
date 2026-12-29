@@ -41,10 +41,16 @@ def install(names, destination, root=ROOT):
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--dest', required=True, help='Explicit skill directory for your agent')
-    parser.add_argument('skills', nargs='+')
+    parser.add_argument('--all', action='store_true', help='Install every skill in catalog.json')
+    parser.add_argument('skills', nargs='*')
     args = parser.parse_args()
+    if args.all == bool(args.skills):
+        parser.error('Choose either --all or one or more skill names')
+    if args.all:
+        catalog = json.loads((ROOT / 'catalog.json').read_text(encoding='utf-8'))
+        args.skills = [entry['name'] for entry in catalog['skills']]
     try:
         for installed in install(args.skills, args.dest):
             print(installed)
